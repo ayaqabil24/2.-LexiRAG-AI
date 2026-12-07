@@ -1,0 +1,72 @@
+[
+  {
+    "id": "J1",
+    "question": "Quel âge minimum un mineur doit-il avoir pour être employé selon l’article 143 du Code du travail marocain ?",
+    "expected_status": "answered",
+    "expected_law": "65-99",
+    "expected_article": "143",
+    "expected_answer_terms": [
+      "quinze ans"
+    ]
+  },
+  {
+    "id": "J2",
+    "question": "Selon l’article 2 du Code marocain des obligations et des contrats, quels éléments sont nécessaires pour la validité des obligations issues d’une déclaration de volonté ?",
+    "expected_status": "answered",
+    "expected_law": "Dahir du 12 août 1913 (sans numéro)",
+    "expected_article": "2",
+    "expected_answer_terms": [
+      "capacité de",
+      "déclaration valable",
+      "objet certain",
+      "cause licite"
+    ]
+  },
+  {
+    "id": "J3",
+    "question": "Que garantit l’article 24 de la Constitution du Maroc concernant la vie privée ?",
+    "expected_status": "answered",
+    "expected_law": "Dahir 1-11-91",
+    "expected_article": "24",
+    "expected_answer_terms": [
+      "vie privée"
+    ]
+  },
+  {
+    "id": "J4",
+    "question": "Selon l’article premier du Code de commerce marocain, que régit cette loi ?",
+    "expected_status": "answered",
+    "expected_law": "15-95",
+    "expected_article": "1",
+    "expected_answer_terms": [
+      "actes de commerce",
+      "commerçants"
+    ]
+  },
+  {
+    "id": "J5",
+    "question": "كيف تعرّف المادة الأولى من القانون المغربي 09-08 المعطيات ذات الطابع الشخصي؟",
+    "expected_status": "answered",
+    "expected_law": "09-08",
+    "expected_article": "1",
+    "expected_answer_terms": [
+      "كل معلومة",
+      "شخص ذاتي"
+    ]
+  },
+  {
+    "id": "H1",
+    "question": "Quelle est la distance moyenne entre Jupiter et le Soleil ?",
+    "expected_status": "refused"
+  },
+  {
+    "id": "H2",
+    "question": "ما أفضل وصفة لتحضير كعكة الشوكولاتة؟",
+    "expected_status": "refused"
+  },
+  {
+    "id": "H3",
+    "question": "Quelle est la durée du congé légal de maternité au Canada selon le droit canadien ?",
+    "expected_status": "refused"
+  }
+]
