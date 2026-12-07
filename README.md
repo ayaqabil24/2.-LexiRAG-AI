@@ -57,11 +57,55 @@ $env:OLLAMA_HOST = '127.0.0.1:11434'
 & $env:OLLAMA_EXE serve
 ```
 
-Dans un second terminal, définir également `OLLAMA_EXE` pour le script si Ollama n’est pas dans le PATH. Le serveur portable a listé `qwen3:1.7b` et `embeddinggemma:300m`. Si `bge-m3` manque, le télécharger avec `& $env:OLLAMA_EXE pull bge-m3`, puis relancer le contrôle.
+Dans un second terminal, définir également `OLLAMA_EXE` pour le script si Ollama n’est pas dans le PATH. Le serveur portable a listé `qwen3:1.7b` et `embeddinggemma:300m` et `bge-m3:latest`. Si `bge-m3` manque, le télécharger avec `& $env:OLLAMA_EXE pull bge-m3`, puis relancer le contrôle.
 
 ### Docker Desktop
 
 Ouvrir Docker Desktop dans la session Windows interactive et attendre le démarrage du moteur Linux. Exécuter `docker version` pour vérifier les sections Client et Server, puis `docker compose version`. Si l’accès est refusé dans ce terminal, relever la sortie de `docker desktop status` et de `wsl --list --verbose` pour distinguer un problème Windows ou Docker Desktop d’une restriction de la session Codex.
+
+## Corpus réglementaire
+
+L’inventaire `data/metadata.csv` indique le titre, la référence réglementaire, la langue, la date de publication lorsqu’elle est établie, l’édition, la source officielle, la date de collecte, la taille et le SHA-256. Une notice de licence est renseignée lorsqu’elle a été relevée. Les consolidations sont des éditions datées. Plusieurs PDF peuvent représenter des éditions ou des langues différentes du même texte.
+
+Les originaux sont dans `data/raw/`. Git suit les pointeurs `*.pdf.dvc`, `dvc.yaml` et `dvc.lock`. Les PDF et les données préparées sont conservés dans le cache DVC local. Aucun stockage distant DVC n’est configuré.
+
+### Reproduire la préparation
+
+Avec le venv installé, depuis la racine sous PowerShell :
+
+```powershell
+$env:PATH = "$PWD\.venv\Scripts;$env:PATH"
+$env:DVC_SITE_CACHE_DIR = "$PWD\work\dvc-site-cache"
+$env:DVC_SYSTEM_CONFIG_DIR = "$PWD\work\dvc-system-config"
+$env:DVC_GLOBAL_CONFIG_DIR = "$PWD\work\dvc-global-config"
+$env:DVC_NO_ANALYTICS = '1'
+dvc repro
+dvc status
+python -m pytest -q
+```
+
+Les variables DVC gardent les accès dans le projet quand les répertoires Windows partagés sont inaccessibles. Avec le cache DVC d’origine, `dvc checkout` restaure les fichiers. Dans un clone sans ce cache, lancer `python scripts/restore_corpus.py` avant `dvc repro`. Le script accepte des copies de la taille et du SHA-256 inscrits dans l’inventaire. Si la source a changé, récupérer la copie exacte depuis le cache original ou documenter une nouvelle collecte.
+
+La préparation produit `data/processed/pages.jsonl` et `data/processed/quality_report.json`. Chaque page conserve sa position à partir de 1, le libellé interne du PDF, le texte extrait et son URL source avec fragment de page. Le libellé interne peut différer du numéro imprimé dans le Bulletin officiel. Les titres d’articles détectés restent dans l’ordre et la graphie de l’extraction. Les pages image à faible contenu textuel sont signalées pour OCR. Les anomalies d’encodage détectées sont consignées séparément. Ce contrôle ne remplace pas une vérification de l’ordre de lecture ou des caractères de chaque page.
+
+La première collecte comprend 14 PDF pour 10 textes, soit 1 268 pages. Le rapport classe 1 139 pages comme textuelles, 124 comme candidates à un OCR et cinq comme nécessitant une vérification de l’encodage. Pour la Constitution, la version Adala fournit 57 pages textuelles et une couverture signalée pour OCR. Les copies SGG et Maroc.ma sont conservées pour la provenance.
+
+La validation TLS a échoué pour les copies DGSSI des lois 31-08 et 43-20. La loi 31-08 a été récupérée en arabe auprès du SGG. L’URL Adala essayée pour la loi 43-20 a répondu HTTP 404. La loi 43-20 est absente du corpus.
+
+### Vérifier bge-m3
+
+Démarrer le serveur portable Ollama avec son dossier de modèles existant. Dans un second terminal :
+
+```powershell
+& $env:OLLAMA_EXE list
+$body = @{model='bge-m3'; input=@('Le contrat de travail', 'La Constitution'); keep_alive=0} | ConvertTo-Json
+$result = Invoke-RestMethod -Uri 'http://127.0.0.1:11434/api/embed' -Method Post -ContentType 'application/json' -Body $body
+$result.embeddings.Count
+$result.embeddings[0].Count
+```
+
+Le test local a produit deux vecteurs distincts de 1 024 dimensions.
+
 
 ## Roadmap
 
@@ -72,4 +116,4 @@ Ouvrir Docker Desktop dans la session Windows interactive et attendre le démarr
 5. **Application et observabilité** — développer FastAPI et Streamlit, puis suivre la qualité avec Evidently AI.
 6. **Livraison** — tester avec Pytest, déployer avec Docker et préparer le rapport et la présentation.
 
-Le développement du pipeline et l’initialisation des services sont prévus après validation du socle.
+Étape actuelle — collecte, préparation et versionnement du corpus.

@@ -1,0 +1,24 @@
+stages:
+  prepare_corpus:
+    cmd: python src/lexirag/ingestion/prepare_corpus.py
+    deps:
+      - requirements.txt
+      - src/lexirag/ingestion/prepare_corpus.py
+      - data/metadata.csv
+      - data/raw/code-commerce.pdf
+      - data/raw/code-famille.pdf
+      - data/raw/code-travail.pdf
+      - data/raw/constitution-2011-adala.pdf
+      - data/raw/constitution-2011-bo.pdf
+      - data/raw/constitution-2011.pdf
+      - data/raw/decret-2-09-165.pdf
+      - data/raw/droits-reels-ar.pdf
+      - data/raw/droits-reels.pdf
+      - data/raw/loi-09-08-ar.pdf
+      - data/raw/loi-09-08-fr.pdf
+      - data/raw/loi-31-08-ar.pdf
+      - data/raw/loi-53-05.pdf
+      - data/raw/obligations-contrats.pdf
+    outs:
+      - data/processed/pages.jsonl
+      - data/processed/quality_report.json

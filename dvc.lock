@@ -1,0 +1,82 @@
+schema: '2.0'
+stages:
+  prepare_corpus:
+    cmd: python src/lexirag/ingestion/prepare_corpus.py
+    deps:
+    - path: data/metadata.csv
+      hash: md5
+      md5: 7480fd555b9ca80d2c6bbe11cce40800
+      size: 6731
+    - path: data/raw/code-commerce.pdf
+      hash: md5
+      md5: c49b9f75d06cc3a62347c4d74a6bfcad
+      size: 1065610
+    - path: data/raw/code-famille.pdf
+      hash: md5
+      md5: 7392ac51a9f580751fb1a5127bd6a128
+      size: 2260028
+    - path: data/raw/code-travail.pdf
+      hash: md5
+      md5: 5a89ed3434bbe602242e8810f2b270c2
+      size: 1515526
+    - path: data/raw/constitution-2011-adala.pdf
+      hash: md5
+      md5: f27c732ebc9321800c69895f9447736c
+      size: 5172094
+    - path: data/raw/constitution-2011-bo.pdf
+      hash: md5
+      md5: 011be8991706fdb44af329351824312e
+      size: 1413883
+    - path: data/raw/constitution-2011.pdf
+      hash: md5
+      md5: 68c886947e617f5dde6e21cea4b50a6e
+      size: 2498898
+    - path: data/raw/decret-2-09-165.pdf
+      hash: md5
+      md5: fc1f152c1185705cf4c0883108d12917
+      size: 345943
+    - path: data/raw/droits-reels-ar.pdf
+      hash: md5
+      md5: 54a04a6cc4498d8e796de578580a44cf
+      size: 919298
+    - path: data/raw/droits-reels.pdf
+      hash: md5
+      md5: 40931a70929f262f1a758b89f7a30e43
+      size: 6620317
+    - path: data/raw/loi-09-08-ar.pdf
+      hash: md5
+      md5: 871a55bc97b626e8acf8d4b6e1f0f48f
+      size: 564630
+    - path: data/raw/loi-09-08-fr.pdf
+      hash: md5
+      md5: 1eebe144652bf406a548a9946fab0e70
+      size: 399938
+    - path: data/raw/loi-31-08-ar.pdf
+      hash: md5
+      md5: da309d6053277c92cedb8593d61715a1
+      size: 878022
+    - path: data/raw/loi-53-05.pdf
+      hash: md5
+      md5: 3b0291ebe0735f5326f219afd1d48759
+      size: 1191190
+    - path: data/raw/obligations-contrats.pdf
+      hash: md5
+      md5: 35a5dbd08002b788a3e76117ddb8c2dc
+      size: 1335386
+    - path: requirements.txt
+      hash: md5
+      md5: b5cd3e6972d0730b0a93cb8794b101aa
+      size: 4842
+    - path: src/lexirag/ingestion/prepare_corpus.py
+      hash: md5
+      md5: d6f253148b241f0e91f34620ec81218a
+      size: 7144
+    outs:
+    - path: data/processed/pages.jsonl
+      hash: md5
+      md5: 28048345a53c52926733584800cd0165
+      size: 3402637
+    - path: data/processed/quality_report.json
+      hash: md5
+      md5: 12a79dfb02f404a2bad8fff0e8283204
+      size: 5405
