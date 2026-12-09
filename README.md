@@ -233,6 +233,29 @@ L’évaluation utilise la version désignée par `champion`, avec un test bilin
 
 Le script d’inférence reprend les mesures de `work/stage7/` si le protocole et la configuration matchent. Le rapport, les sorties CSV et JSON et les graphiques PNG se trouvent dans `evaluation/stage7/`. La carte `MODEL_CARD.md` décrit le modèle et `RESPONSIBLE_AI.md` documente les risques et les mesures relatives aux données. L’API et la CLI affichent l’avertissement documentaire dans la langue de réponse.
 
+## Étape 8 — Docker Desktop et Compose
+
+Démarrer Docker Desktop avec le moteur Linux, puis exécuter ces commandes PowerShell depuis la racine du projet. La clé est conservée dans la session PowerShell. Pour réutiliser une clé, la charger depuis un gestionnaire de secrets ou un fichier `.env` local ignoré par Git, à partir du modèle `.env.example`.
+
+```powershell
+docker version
+$env:LEXIRAG_API_KEY = (..venvScriptspython.exe -c 'import secrets; print(secrets.token_urlsafe(32))').Trim()
+docker compose config --quiet
+docker compose build api
+docker compose up -d --wait --wait-timeout 260
+docker compose ps
+..venvScriptspython.exe deploy/docker/validate_stack.py
+```
+
+L’API écoute sur [127.0.0.1:8000](http://127.0.0.1:8000/health), sa documentation sur [Swagger](http://127.0.0.1:8000/docs) et MLflow sur [127.0.0.1:5000](http://127.0.0.1:5000). Les requêtes protégées utilisent l’en-tête `X-API-Key`. Les ports sont configurables via `LEXIRAG_API_PORT` et `LEXIRAG_MLFLOW_PORT`. Ollama reste accessible uniquement sur le réseau Compose.
+
+Sur OneDrive, rendre les dossiers sources `artifacts/chroma/lexirag`, `work/mlflow` et `work/ollama/models` disponibles localement et terminer les écritures de l’index avant le premier démarrage. Compose lit ces trois montages en lecture seule pour amorcer des volumes Docker distincts. Il valide la compatibilité de l’index, des poids Ollama et de la configuration du modèle `champion`, puis adapte les chemins du registre aux conteneurs. Les changements ultérieurs du registre conteneurisé restent dans son volume. Les modèles et les embeddings du corpus sont réutilisés. Pour arrêter la pile et conserver l’état, utiliser `docker compose stop`. Le script de validation arrête l’API, redémarre MLflow et Ollama, puis attend leur disponibilité avant de remettre l’API en service. Ce redémarrage conserve les volumes. L’option `down -v` efface les volumes de cette pile.
+
+L’étape 7 a relevé deux erreurs en arabe pour des sources françaises du Code de commerce. T11-ar mélangeait les langues et traduisait mal le centre de chèques postaux. T12-ar ajoutait un objectif comptable absent de la source. Le profil Docker `LEXIRAG_TRANSLATION_POLICY=source-only` refuse les réponses qui dépendent d’une citation dans une autre langue et maintient l’avertissement documentaire. Avant une diffusion publique, conserver ce réglage et faire vérifier les traductions juridiques par un spécialiste bilingue avant de les rendre disponibles. [Rapport de l’étape 7](evaluation/stage7/REPORT.md)
+
+
+[Rapport de validation Docker](deploy/docker/VALIDATION.md)
+
 ## Roadmap
 
 1. **Socle** — structurer le dépôt, initialiser Git et Python, préparer les dépendances.
@@ -242,4 +265,4 @@ Le script d’inférence reprend les mesures de `work/stage7/` si le protocole e
 5. **Application et observabilité** — développer FastAPI et Streamlit, puis suivre la qualité avec Evidently AI.
 6. **Livraison** — tester avec Pytest, déployer avec Docker et préparer le rapport et la présentation.
 
-Étape actuelle — évaluation approfondie, explicabilité et responsabilité.
+Étape actuelle — conteneurisation et validation Docker.

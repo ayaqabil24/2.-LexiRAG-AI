@@ -1,0 +1,139 @@
+name: lexirag
+
+x-python-image: &python-image
+  image: lexirag-api:local
+
+services:
+  seed:
+    <<: *python-image
+    pull_policy: never
+    user: "0:0"
+    restart: "no"
+    command: ["python", "/app/deploy/docker/seed_state.py"]
+    network_mode: none
+    volumes:
+      - type: bind
+        source: ./work/mlflow
+        target: /source/mlflow
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./work/ollama/models
+        target: /source/ollama
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./artifacts/chroma/lexirag
+        target: /source/chroma
+        read_only: true
+        bind:
+          create_host_path: false
+      - mlflow_data:/state/mlflow
+      - ollama_models:/state/ollama
+      - chroma_index:/state/chroma
+
+  mlflow:
+    <<: *python-image
+    pull_policy: never
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --backend-store-uri
+      - sqlite:////state/mlflow/store/tracking.db
+      - --serve-artifacts
+      - --artifacts-destination
+      - /state/mlflow/store/artifacts
+      - --default-artifact-root
+      - "mlflow-artifacts:/"
+      - --allowed-hosts
+      - "mlflow:5000,localhost:*,127.0.0.1:*"
+    ports:
+      - "127.0.0.1:${LEXIRAG_MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - mlflow_data:/state/mlflow
+    networks: [front, backend]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:5000/health',timeout=4).status==200"]
+      interval: 10s
+      timeout: 5s
+      start_period: 40s
+      retries: 6
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:${LEXIRAG_OLLAMA_TAG:-0.40.21}
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    environment:
+      OLLAMA_HOST: "0.0.0.0:11434"
+      OLLAMA_MODELS: /root/.ollama/models/repository
+      OLLAMA_NO_CLOUD: "1"
+      OLLAMA_NOPRUNE: "true"
+    volumes:
+      - ollama_models:/root/.ollama/models
+    networks: [backend]
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      start_period: 25s
+      retries: 6
+    restart: unless-stopped
+
+  api:
+    <<: *python-image
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      mlflow:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+    environment:
+      LEXIRAG_API_KEY: "${LEXIRAG_API_KEY:?Définir LEXIRAG_API_KEY dans le terminal ou un fichier .env ignoré}"
+      LEXIRAG_MLFLOW_URI: http://mlflow:5000
+      LEXIRAG_OLLAMA_URL: http://ollama:11434
+      LEXIRAG_TRANSLATION_POLICY: source-only
+      NO_PROXY: mlflow,ollama,127.0.0.1,localhost
+    ports:
+      - "127.0.0.1:${LEXIRAG_API_PORT:-8000}:8000"
+    volumes:
+      - chroma_index:/app/artifacts/chroma:ro
+    networks: [front, backend]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import os; from urllib.request import Request,urlopen;
+          probe=Request('http://127.0.0.1:8000/ready',headers={'X-API-Key':os.environ['LEXIRAG_API_KEY']});
+          assert urlopen(probe,timeout=12).status==200
+      interval: 20s
+      timeout: 15s
+      start_period: 60s
+      retries: 5
+    restart: unless-stopped
+
+networks:
+  front:
+  backend:
+    internal: true
+
+volumes:
+  mlflow_data:
+  ollama_models:
+  chroma_index:

@@ -1,0 +1,439 @@
+{
+  "executed_at_utc": "2026-12-09T20:59:20.225111+00:00",
+  "engine": "linux 29.10.1",
+  "compose": "Docker Compose version v5.8.1",
+  "api_port": 8000,
+  "before": {
+    "model": {
+      "name": "LexiRAG-AI",
+      "alias": "champion",
+      "version": "2",
+      "generator": "qwen3:1.7b",
+      "embedding_model": "bge-m3:latest",
+      "generator_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "corpus_sha256": "4ea6c1db90fcb38ed7a8c3cd79ecafc42265286e509116627b70e8aef01ce2b0",
+      "threshold": 0.48,
+      "top_k": 1
+    },
+    "index": {
+      "manifest": {
+        "schema": 1,
+        "corpus_sha256": "4ea6c1db90fcb38ed7a8c3cd79ecafc42265286e509116627b70e8aef01ce2b0",
+        "embedding_model": "bge-m3:latest",
+        "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimensions": 1024,
+        "passages": 4255,
+        "duplicates_removed": 0,
+        "documents": 10
+      },
+      "sqlite_sha256": "98211122a03325e87d1c519fbbd912d35cc32d4d45eda7634513526a78d19217"
+    },
+    "volumes": {
+      "api": {
+        "lexirag_chroma_index": {
+          "target": "/app/artifacts/chroma",
+          "writable": false
+        }
+      },
+      "mlflow": {
+        "lexirag_mlflow_data": {
+          "target": "/state/mlflow",
+          "writable": true
+        }
+      },
+      "ollama": {
+        "lexirag_ollama_models": {
+          "target": "/root/.ollama/models",
+          "writable": true
+        }
+      }
+    },
+    "ollama_models": [
+      [
+        "bge-m3:latest",
+        "790764642607"
+      ],
+      [
+        "embeddinggemma:300m",
+        "85462619ee72"
+      ],
+      [
+        "qwen3:1.7b",
+        "8f68893c685c"
+      ]
+    ],
+    "containers": {
+      "api": "2f2fb7a6d868be3da364ccedc213a41c6dbddaa024fc9779c84e46f5319c7a60",
+      "mlflow": "70d437fc46b1e52da33289cdae771a0e39b06b7e6c113fe79e2d043336e427ea",
+      "ollama": "73284140c7871f605c4e5482f75ca4048c35854df4a740d93fce7ca58cccd327"
+    }
+  },
+  "after": {
+    "model": {
+      "name": "LexiRAG-AI",
+      "alias": "champion",
+      "version": "2",
+      "generator": "qwen3:1.7b",
+      "embedding_model": "bge-m3:latest",
+      "generator_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "corpus_sha256": "4ea6c1db90fcb38ed7a8c3cd79ecafc42265286e509116627b70e8aef01ce2b0",
+      "threshold": 0.48,
+      "top_k": 1
+    },
+    "index": {
+      "manifest": {
+        "schema": 1,
+        "corpus_sha256": "4ea6c1db90fcb38ed7a8c3cd79ecafc42265286e509116627b70e8aef01ce2b0",
+        "embedding_model": "bge-m3:latest",
+        "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+        "dimensions": 1024,
+        "passages": 4255,
+        "duplicates_removed": 0,
+        "documents": 10
+      },
+      "sqlite_sha256": "98211122a03325e87d1c519fbbd912d35cc32d4d45eda7634513526a78d19217"
+    },
+    "volumes": {
+      "api": {
+        "lexirag_chroma_index": {
+          "target": "/app/artifacts/chroma",
+          "writable": false
+        }
+      },
+      "mlflow": {
+        "lexirag_mlflow_data": {
+          "target": "/state/mlflow",
+          "writable": true
+        }
+      },
+      "ollama": {
+        "lexirag_ollama_models": {
+          "target": "/root/.ollama/models",
+          "writable": true
+        }
+      }
+    },
+    "ollama_models": [
+      [
+        "bge-m3:latest",
+        "790764642607"
+      ],
+      [
+        "embeddinggemma:300m",
+        "85462619ee72"
+      ],
+      [
+        "qwen3:1.7b",
+        "8f68893c685c"
+      ]
+    ],
+    "containers": {
+      "api": "2f2fb7a6d868be3da364ccedc213a41c6dbddaa024fc9779c84e46f5319c7a60",
+      "mlflow": "70d437fc46b1e52da33289cdae771a0e39b06b7e6c113fe79e2d043336e427ea",
+      "ollama": "73284140c7871f605c4e5482f75ca4048c35854df4a740d93fce7ca58cccd327"
+    }
+  },
+  "restart_ready_seconds": 42.97609480000028,
+  "predictions": [
+    {
+      "question": "Selon l’article premier du Code de commerce marocain, que régit cette loi ?",
+      "http_seconds": 75.20089939999889,
+      "status": "answered",
+      "reason": null,
+      "language": "fr",
+      "answer": "Article 1 La présente loi régit les actes de commerce et les commerçants.",
+      "citations": [
+        {
+          "title": "Code de commerce",
+          "law": "15-95",
+          "article": "1",
+          "similarity": 0.6621403694152832,
+          "pages": [
+            {
+              "number": 5,
+              "label": "5",
+              "url": "https://adala.justice.gov.ma/api/uploads/2024/03/01/Code%20de%20commerce_compressed-1709282723074.pdf#page=5"
+            }
+          ],
+          "source": 1,
+          "language": "fr",
+          "quote": "Article 1 La présente loi régit les actes de commerce et les commerçants."
+        }
+      ],
+      "notes": [],
+      "retrieved": [
+        {
+          "title": "Code de commerce",
+          "law": "15-95",
+          "article": "1",
+          "similarity": 0.6621403694152832,
+          "pages": [
+            {
+              "number": 5,
+              "label": "5",
+              "url": "https://adala.justice.gov.ma/api/uploads/2024/03/01/Code%20de%20commerce_compressed-1709282723074.pdf#page=5"
+            }
+          ]
+        }
+      ],
+      "best_similarity": 0.6621403694152832,
+      "retrieval_seconds": 18.511617974000274,
+      "generation_seconds": 56.630392352999934,
+      "total_seconds": 75.14201032700021,
+      "model_version": "2",
+      "api_seconds": 75.18433595199986,
+      "disclaimer": "LexiRAG fournit une assistance documentaire. Il ne remplace pas un professionnel du droit."
+    },
+    {
+      "question": "كيف تعرّف المادة الأولى من القانون المغربي 09-08 المعطيات ذات الطابع الشخصي؟",
+      "http_seconds": 42.05933670000013,
+      "status": "answered",
+      "reason": null,
+      "language": "ar",
+      "answer": "يراد بما يلي لأجل تطبيق هذا القانون: 1. «معطيات ذات طابع شخصي»: كل معلومة كيفما كان نوعها بغض النظر عندعامتها، بما في ذلك الصوت والصورة، والمتعلقة بشخص ذاتي معرف أو قابل للتعرف عليه والمسمى بعده بالشخص المعني.",
+      "citations": [
+        {
+          "title": "Protection des personnes physiques à l’égard du traitement des données à caractère personnel",
+          "law": "09-08",
+          "article": "1",
+          "similarity": 0.7070335149765015,
+          "pages": [
+            {
+              "number": 2,
+              "label": "2",
+              "url": "https://www.cndp.ma/wp-content/uploads/2022/08/Loi-09-08-Ar.pdf#page=2"
+            },
+            {
+              "number": 3,
+              "label": "3",
+              "url": "https://www.cndp.ma/wp-content/uploads/2022/08/Loi-09-08-Ar.pdf#page=3"
+            }
+          ],
+          "source": 4,
+          "language": "ar",
+          "quote": "يراد بما يلي لأجل تطبيق هذا القانون: 1. «معطيات ذات طابع شخصي»: كل معلومة كيفما كان نوعها بغض النظر عندعامتها، بما في ذلك الصوت والصورة، والمتعلقة بشخص ذاتي معرف أو قابل للتعرف عليه والمسمى بعده بالشخص المعني."
+        }
+      ],
+      "notes": [],
+      "retrieved": [
+        {
+          "title": "Protection des personnes physiques à l’égard du traitement des données à caractère personnel",
+          "law": "09-08",
+          "article": "1",
+          "similarity": 0.7070335149765015,
+          "pages": [
+            {
+              "number": 2,
+              "label": "2",
+              "url": "https://www.cndp.ma/wp-content/uploads/2022/08/Loi-09-08-Ar.pdf#page=2"
+            },
+            {
+              "number": 3,
+              "label": "3",
+              "url": "https://www.cndp.ma/wp-content/uploads/2022/08/Loi-09-08-Ar.pdf#page=3"
+            }
+          ]
+        }
+      ],
+      "best_similarity": 0.7070335149765015,
+      "retrieval_seconds": 5.282774676999907,
+      "generation_seconds": 36.64915800500012,
+      "total_seconds": 41.931932682000024,
+      "model_version": "2",
+      "api_seconds": 42.042461015999834,
+      "disclaimer": "يوفر LexiRAG مساعدة وثائقية ولا يغني عن استشارة مختص في القانون."
+    },
+    {
+      "question": "Quelle est la distance entre Jupiter et le Soleil ?",
+      "http_seconds": 3.970682500001203,
+      "status": "refused",
+      "reason": "below_threshold",
+      "language": "fr",
+      "answer": "Les passages disponibles ne suffisent pas pour répondre à cette question.",
+      "citations": [],
+      "notes": [],
+      "retrieved": [],
+      "best_similarity": 0.3623807430267334,
+      "retrieval_seconds": 3.8919900440000674,
+      "generation_seconds": 0.0,
+      "total_seconds": 3.892000786999688,
+      "model_version": "2",
+      "api_seconds": 3.955821210999602,
+      "disclaimer": "LexiRAG fournit une assistance documentaire. Il ne remplace pas un professionnel du droit."
+    },
+    {
+      "question": "ما الإجراء البنكي أو البريدي المفروض على التاجر حسب المادة 18 من القانون 15-95؟",
+      "http_seconds": 36.579678099999,
+      "status": "refused",
+      "reason": "evidence_not_verified",
+      "language": "ar",
+      "answer": "المقاطع المتاحة لا تكفي للإجابة عن هذا السؤال.",
+      "citations": [],
+      "notes": [],
+      "retrieved": [
+        {
+          "title": "Code de commerce",
+          "law": "15-95",
+          "article": "18",
+          "similarity": 0.6498613953590393,
+          "pages": [
+            {
+              "number": 9,
+              "label": "9",
+              "url": "https://adala.justice.gov.ma/api/uploads/2024/03/01/Code%20de%20commerce_compressed-1709282723074.pdf#page=9"
+            }
+          ]
+        }
+      ],
+      "best_similarity": 0.6498613953590393,
+      "retrieval_seconds": 3.8101523579998684,
+      "generation_seconds": 32.65731443000004,
+      "total_seconds": 36.46746678799991,
+      "model_version": "2",
+      "api_seconds": 36.56701710700008,
+      "disclaimer": "يوفر LexiRAG مساعدة وثائقية ولا يغني عن استشارة مختص في القانون."
+    }
+  ],
+  "after_restart_prediction": {
+    "question": "Selon l’article premier du Code de commerce marocain, que régit cette loi ?",
+    "http_seconds": 26.427838199999314,
+    "status": "answered",
+    "reason": null,
+    "language": "fr",
+    "answer": "Article 1 La présente loi régit les actes de commerce et les commerçants.",
+    "citations": [
+      {
+        "title": "Code de commerce",
+        "law": "15-95",
+        "article": "1",
+        "similarity": 0.6621403694152832,
+        "pages": [
+          {
+            "number": 5,
+            "label": "5",
+            "url": "https://adala.justice.gov.ma/api/uploads/2024/03/01/Code%20de%20commerce_compressed-1709282723074.pdf#page=5"
+          }
+        ],
+        "source": 1,
+        "language": "fr",
+        "quote": "Article 1 La présente loi régit les actes de commerce et les commerçants."
+      }
+    ],
+    "notes": [],
+    "retrieved": [
+      {
+        "title": "Code de commerce",
+        "law": "15-95",
+        "article": "1",
+        "similarity": 0.6621403694152832,
+        "pages": [
+          {
+            "number": 5,
+            "label": "5",
+            "url": "https://adala.justice.gov.ma/api/uploads/2024/03/01/Code%20de%20commerce_compressed-1709282723074.pdf#page=5"
+          }
+        ]
+      }
+    ],
+    "best_similarity": 0.6621403694152832,
+    "retrieval_seconds": 5.367902885999683,
+    "generation_seconds": 21.031378522000068,
+    "total_seconds": 26.39928140799975,
+    "model_version": "2",
+    "api_seconds": 26.4150725909999,
+    "disclaimer": "LexiRAG fournit une assistance documentaire. Il ne remplace pas un professionnel du droit."
+  },
+  "metrics": {
+    "uptime_seconds": 235.43911787699972,
+    "requests_total": 23,
+    "requests_by_status": {
+      "200": 21,
+      "401": 1,
+      "422": 1
+    },
+    "predictions_total": 4,
+    "predictions_answered": 2,
+    "predictions_refused": 2,
+    "prediction_mean_seconds": 39.437408821499844,
+    "prediction_max_seconds": 75.18433595199986
+  },
+  "stats_in_request": {
+    "case": "ar_answered",
+    "containers": [
+      {
+        "BlockIO": "95.7MB / 83.1MB",
+        "CPUPerc": "0.15%",
+        "Container": "2f2fb7a6d868be3da364ccedc213a41c6dbddaa024fc9779c84e46f5319c7a60",
+        "ID": "2f2fb7a6d868",
+        "MemPerc": "3.73%",
+        "MemUsage": "292.8MiB / 7.656GiB",
+        "Name": "lexirag-api-1",
+        "NetIO": "41.4MB / 111kB",
+        "PIDs": "36"
+      },
+      {
+        "BlockIO": "87.7MB / 0B",
+        "CPUPerc": "3.09%",
+        "Container": "70d437fc46b1e52da33289cdae771a0e39b06b7e6c113fe79e2d043336e427ea",
+        "ID": "70d437fc46b1",
+        "MemPerc": "25.01%",
+        "MemUsage": "1.915GiB / 7.656GiB",
+        "Name": "lexirag-mlflow-1",
+        "NetIO": "88.6kB / 41.4MB",
+        "PIDs": "182"
+      },
+      {
+        "BlockIO": "1.14GB / 57.2MB",
+        "CPUPerc": "118.10%",
+        "Container": "73284140c7871f605c4e5482f75ca4048c35854df4a740d93fce7ca58cccd327",
+        "ID": "73284140c787",
+        "MemPerc": "12.85%",
+        "MemUsage": "1007MiB / 7.656GiB",
+        "Name": "lexirag-ollama-1",
+        "NetIO": "21.4kB / 63.9kB",
+        "PIDs": "31"
+      }
+    ]
+  },
+  "stats_after_requests": [
+    {
+      "BlockIO": "98.1MB / 83.1MB",
+      "CPUPerc": "0.23%",
+      "Container": "2f2fb7a6d868be3da364ccedc213a41c6dbddaa024fc9779c84e46f5319c7a60",
+      "ID": "2f2fb7a6d868",
+      "MemPerc": "3.49%",
+      "MemUsage": "273.3MiB / 7.656GiB",
+      "Name": "lexirag-api-1",
+      "NetIO": "41.5MB / 136kB",
+      "PIDs": "34"
+    },
+    {
+      "BlockIO": "97.5MB / 0B",
+      "CPUPerc": "1.38%",
+      "Container": "70d437fc46b1e52da33289cdae771a0e39b06b7e6c113fe79e2d043336e427ea",
+      "ID": "70d437fc46b1",
+      "MemPerc": "24.91%",
+      "MemUsage": "1.907GiB / 7.656GiB",
+      "Name": "lexirag-mlflow-1",
+      "NetIO": "91.3kB / 41.4MB",
+      "PIDs": "182"
+    },
+    {
+      "BlockIO": "1.92GB / 108MB",
+      "CPUPerc": "0.00%",
+      "Container": "73284140c7871f605c4e5482f75ca4048c35854df4a740d93fce7ca58cccd327",
+      "ID": "73284140c787",
+      "MemPerc": "8.17%",
+      "MemUsage": "640.3MiB / 7.656GiB",
+      "Name": "lexirag-ollama-1",
+      "NetIO": "38.5kB / 131kB",
+      "PIDs": "14"
+    }
+  ],
+  "image_sizes_bytes": {
+    "lexirag-api:local": 1932455200,
+    "ollama/ollama:0.40.21": 8634858884
+  }
+}

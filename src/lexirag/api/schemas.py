@@ -47,7 +47,7 @@ class SourceNote(BaseModel):
 
 class Prediction(BaseModel):
     status: Literal["answered", "refused"]
-    reason: Literal["below_threshold", "evidence_not_verified", "outside_jurisdiction"] | None
+    reason: Literal["below_threshold", "evidence_not_verified", "outside_jurisdiction", "translation_not_verified"] | None
     language: Language
     answer: str = Field(min_length=1)
     citations: list[Citation]

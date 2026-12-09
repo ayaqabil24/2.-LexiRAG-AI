@@ -1,0 +1,17 @@
+# N’envoyer que les fichiers nécessaires à la construction.
+**
+!Dockerfile
+!requirements.txt
+!requirements-api.txt
+!src/
+!src/lexirag/
+!src/lexirag/**
+!deploy/
+!deploy/docker/
+!deploy/docker/seed_state.py
+
+**/__pycache__/
+**/*.py[cod]
+**/.env
+**/.env.*
+**/secrets*

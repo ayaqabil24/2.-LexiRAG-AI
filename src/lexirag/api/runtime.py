@@ -42,6 +42,7 @@ class Settings:
     registry_uri: str
     ollama_url: str
     root: Path
+    source_only_translations: bool = False
 
     @classmethod
     def from_env(cls):
@@ -49,13 +50,33 @@ class Settings:
         if not re.fullmatch(r"[A-Za-z0-9_-]{32,256}", key):
             raise RuntimeError("Définir LEXIRAG_API_KEY avec 32 à 256 caractères ASCII URL-safe.")
         root = Path(os.environ.get("LEXIRAG_ROOT", ROOT)).resolve()
+        policy = os.environ.get("LEXIRAG_TRANSLATION_POLICY", "allow")
+        if policy not in {"allow", "source-only"}:
+            raise RuntimeError("LEXIRAG_TRANSLATION_POLICY doit valoir allow ou source-only.")
         return cls(
             api_key=SecretStr(key),
             registry_uri=os.environ.get("LEXIRAG_MLFLOW_URI")
             or f"sqlite:///{(root / 'work/mlflow/tracking.db').as_posix()}",
             ollama_url=os.environ.get("LEXIRAG_OLLAMA_URL") or "http://127.0.0.1:11434",
             root=root,
+            source_only_translations=policy == "source-only",
         )
+
+
+def source_only(prediction: Prediction) -> Prediction:
+    """Évite de restituer une traduction juridique produite sans source dans la langue demandée."""
+    if prediction.status != "answered" or all(
+        citation.language == prediction.language for citation in prediction.citations
+    ):
+        return prediction
+    messages = {
+        "fr": "Les passages sont disponibles dans une autre langue. Une traduction vérifiée est nécessaire.",
+        "ar": "المقاطع متاحة بلغة أخرى. تلزم ترجمة موثوقة قبل تقديم إجابة.",
+    }
+    data = prediction.model_dump(exclude={"disclaimer"})
+    data.update(status="refused", reason="translation_not_verified",
+                answer=messages[prediction.language], citations=[], notes=[])
+    return Prediction.model_validate(data)
 
 
 class ModelRuntime:
@@ -147,7 +168,8 @@ class ModelRuntime:
                 raise Unavailable("ollama") from exc
             try:
                 details = json.loads(result.iloc[0]["details_json"])
-                return Prediction(**details, model_version=info.version,
-                                  api_seconds=perf_counter() - started)
+                prediction = Prediction(**details, model_version=info.version,
+                                        api_seconds=perf_counter() - started)
+                return source_only(prediction) if self.settings.source_only_translations else prediction
             except (ValueError, TypeError, KeyError, IndexError, AttributeError) as exc:
                 raise InvalidPrediction from exc

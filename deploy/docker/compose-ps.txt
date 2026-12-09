@@ -1,0 +1,5 @@
+NAME               IMAGE                   COMMAND                  SERVICE   CREATED          STATUS                          PORTS
+lexirag-api-1      lexirag-api:local       "python -m uvicorn l…"   api       13 minutes ago   Up 44 seconds (healthy)         127.0.0.1:8000->8000/tcp
+lexirag-mlflow-1   lexirag-api:local       "mlflow server --hos…"   mlflow    13 minutes ago   Up About a minute (healthy)     127.0.0.1:5000->5000/tcp
+lexirag-ollama-1   ollama/ollama:0.40.21   "/bin/ollama serve"      ollama    13 minutes ago   Up About a minute (healthy)     11434/tcp
+lexirag-seed-1     lexirag-api:local       "python /app/deploy/…"   seed      13 minutes ago   Exited (0) About a minute ago
