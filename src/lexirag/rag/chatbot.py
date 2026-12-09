@@ -103,6 +103,7 @@ class Answer:
     answer: str
     citations: tuple[Citation, ...]
     notes: tuple[SourceNote, ...]
+    retrieved: tuple[dict, ...]
     best_similarity: float | None
     retrieval_seconds: float
     generation_seconds: float
@@ -166,7 +167,7 @@ class Chatbot:
         language = language_of(question) if language == "auto" else language
         started = perf_counter()
         if outside_jurisdiction(question):
-            return Answer("refused", "outside_jurisdiction", language, REFUSALS[language], (), (),
+            return Answer("refused", "outside_jurisdiction", language, REFUSALS[language], (), (), (),
                           None, 0.0, 0.0, perf_counter() - started)
         search = self.retriever.search(question)
         retrieved = perf_counter()
@@ -194,10 +195,18 @@ class Chatbot:
             else:
                 citations = ()
             reason = None if citations else "evidence_not_verified"
+        retrieved_passages = tuple({
+            "title": hit.passage.title,
+            "law": hit.passage.law,
+            "article": hit.passage.article,
+            "similarity": hit.similarity,
+            "pages": [asdict(page) for page in hit.passage.pages],
+        } for hit in search.hits)
         ended = perf_counter()
         return Answer(
             "answered" if citations else "refused", reason, language, answer or REFUSALS[language],
-            citations, source_notes(citations, language), search.best_similarity, retrieved - started,
+            citations, source_notes(citations, language), retrieved_passages, search.best_similarity,
+            retrieved - started,
             ended - retrieved if search.hits else 0.0, ended - started,
         )
 

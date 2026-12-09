@@ -3,6 +3,8 @@
 from dataclasses import dataclass
 from pathlib import Path
 import re
+import shutil
+from tempfile import TemporaryDirectory
 import unicodedata
 
 from ollama import Client
@@ -76,6 +78,27 @@ def filter_hits(raw, threshold, top_k):
     return SearchResult(tuple(hits), best)
 
 
+_QUERY_SNAPSHOTS: list[TemporaryDirectory] = []
+
+
+def open_query_index(index: Path):
+    """Ouvre Chroma sur une copie locale afin de préserver la sortie DVC."""
+    if not (index / "manifest.json").is_file():
+        raise FileNotFoundError(f"Index absent ou incomplet : {index}. Exécuter dvc repro.")
+    work = Path(__file__).resolve().parents[3] / "work" / "rag"
+    work.mkdir(parents=True, exist_ok=True)
+    directory = TemporaryDirectory(prefix="query-index-", dir=work, ignore_cleanup_errors=True)
+    try:
+        snapshot = Path(directory.name) / "chroma"
+        shutil.copytree(index, snapshot)
+        collection, manifest = open_index(snapshot)
+    except Exception:
+        directory.cleanup()
+        raise
+    _QUERY_SNAPSHOTS.append(directory)
+    return collection, manifest
+
+
 class Retriever:
     def __init__(self, index: Path, base_url: str, threshold: float, top_k: int):
         if not -1.0 <= threshold <= 1.0:
@@ -84,7 +107,7 @@ class Retriever:
             raise ValueError("top-k doit être compris entre 1 et 8.")
         self.threshold = threshold
         self.top_k = top_k
-        self.collection, self.manifest = open_index(index)
+        self.collection, self.manifest = open_query_index(index)
         self.laws = {(meta["law"], meta["title"]) for meta in self.collection.get(include=["metadatas"])["metadatas"]}
         self.client = Client(host=base_url, timeout=120)
         if model_digest(self.client) != self.manifest["embedding_digest"]:

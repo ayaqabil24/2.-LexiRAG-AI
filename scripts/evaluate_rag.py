@@ -1,6 +1,7 @@
 """Exécute les huit questions de validation sur l'index local et consigne les temps."""
 
 import argparse
+import csv
 from dataclasses import asdict
 from datetime import datetime, timezone
 import json
@@ -18,6 +19,7 @@ def main():
     parser.add_argument("--index-dir", type=Path, default=ROOT / "artifacts/chroma/lexirag")
     parser.add_argument("--cases", type=Path, default=ROOT / "evaluation/rag_smoke_questions.json")
     parser.add_argument("--output", type=Path, default=ROOT / "evaluation/rag_smoke_results.json")
+    parser.add_argument("--csv-output", type=Path)
     parser.add_argument("--base-url", default="http://127.0.0.1:11434")
     parser.add_argument("--threshold", type=float, default=0.48)
     parser.add_argument("--top-k", type=int, default=4)
@@ -50,6 +52,20 @@ def main():
         "results": results,
     }
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    csv_output = args.csv_output or args.output.with_suffix(".csv")
+    column_names = (
+        "id", "question", "language", "answer", "status", "reason", "citations",
+        "notes", "best_similarity", "retrieved", "retrieval_seconds",
+        "generation_seconds", "total_seconds", "expected_status", "passed",
+    )
+    with csv_output.open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=column_names)
+        writer.writeheader()
+        for row in results:
+            exported = {key: row[key] for key in column_names}
+            for key in ("citations", "notes", "retrieved"):
+                exported[key] = json.dumps(exported[key], ensure_ascii=False)
+            writer.writerow(exported)
     return int(not all(row["passed"] for row in results))
 
 

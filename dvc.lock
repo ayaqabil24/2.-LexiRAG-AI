@@ -80,3 +80,37 @@ stages:
       hash: md5
       md5: 12a79dfb02f404a2bad8fff0e8283204
       size: 5405
+  index_articles:
+    cmd: python scripts/lexirag.py index --embedding-digest
+      7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab
+    deps:
+    - path: data/processed/pages.jsonl
+      hash: md5
+      md5: 28048345a53c52926733584800cd0165
+      size: 3402637
+    - path: requirements.txt
+      hash: md5
+      md5: b5cd3e6972d0730b0a93cb8794b101aa
+      size: 4842
+    - path: scripts/lexirag.py
+      hash: md5
+      md5: b8e0bc8dd9a1066ba19b47ef55a8f051
+      size: 1590
+    - path: src/lexirag/ingestion/prepare_corpus.py
+      hash: md5
+      md5: d6f253148b241f0e91f34620ec81218a
+      size: 7144
+    - path: src/lexirag/rag/chunking.py
+      hash: md5
+      md5: dccf26932d33270d7214a86b71d8cc4c
+      size: 4312
+    - path: src/lexirag/vector_store/chroma_index.py
+      hash: md5
+      md5: 508620e8991b82cbe70169d3c361ae3f
+      size: 5855
+    outs:
+    - path: artifacts/chroma/lexirag
+      hash: md5
+      md5: 119cb999b168567b8a1b6cdf77cd0db8.dir
+      size: 41783219
+      nfiles: 7

@@ -52,7 +52,7 @@ Lancer Ollama dans un terminal. Pour réutiliser le binaire portable et son doss
 
 ```powershell
 $env:OLLAMA_EXE = '.\work\ollama\runtime\ollama.exe'
-$env:OLLAMA_MODELS = '.\work\ollama\models'
+$env:OLLAMA_MODELS = (Resolve-Path '.\work\ollama\models').Path
 $env:OLLAMA_HOST = '127.0.0.1:11434'
 & $env:OLLAMA_EXE serve
 ```
@@ -122,7 +122,7 @@ dvc repro index_articles
 dvc status
 ```
 
-L’index persistant se trouve dans `artifacts/chroma/lexirag/`. La première indexation sur CPU prend du temps. Le cache d’embeddings `work/rag/bge-m3.sqlite` réutilise les vecteurs des passages inchangés après interruption ou reconstruction. Le cache et l’index restent hors Git.
+L’index persistant se trouve dans `artifacts/chroma/lexirag/`. La première indexation sur CPU prend du temps. Le cache d’embeddings `work/rag/bge-m3.sqlite` réutilise les vecteurs des passages inchangés après interruption ou reconstruction. Le cache et l’index restent hors Git. Les requêtes ouvrent une copie de travail de l’index Chroma dans `work/rag/`, car Chroma modifie son fichier SQLite à l’ouverture. La sortie versionnée reste ainsi stable entre deux requêtes.
 
 La copie Windows regroupe Python et le serveur Ollama portable sous `work/`. Depuis la racine du dossier, résoudre l’emplacement des modèles avec `Resolve-Path .\work\ollama\models` lorsque le serveur est lancé depuis un autre répertoire. La page 4 de la consolidation Adala du Code des obligations et des contrats imprime « cause liste ». Lorsque cet extrait est cité, le chatbot conserve ce libellé et signale la citation « cause licite » du Bulletin officiel n° 6950, avec son lien.
 
@@ -141,8 +141,10 @@ python -m pytest -q
 python scripts/evaluate_rag.py
 ```
 
-Le jeu `evaluation/rag_smoke_questions.json` contient cinq questions juridiques et trois questions hors corpus. Le relevé JSON consigne les citations, le meilleur score et les temps de recherche, de génération et de réponse. Le temps de réponse inclut l’embedding de la question et la génération éventuelle. Il exclut l’ouverture initiale de l’index.
+Le jeu `evaluation/rag_smoke_questions.json` contient cinq questions juridiques et trois questions hors corpus. Les relevés `evaluation/rag_smoke_results.json` et `evaluation/rag_smoke_results.csv` consignent la langue, la réponse, les citations, les scores des passages retenus, le temps de recherche, le temps de génération et la validation de chaque cas. Le CSV utilise UTF-8 avec BOM. L’inventaire complet des fichiers locaux est dans `outputs/arborescence-complete.txt`. Le temps de réponse inclut l’embedding de la question et la génération éventuelle. Il exclut l’ouverture initiale de l’index.
 
+
+La validation sur le Bureau a confirmé 4 255 passages, avec 2 145 embeddings réutilisés et 2 110 calculés. Les huit cas ont passé les contrôles, dont cinq réponses citées et trois refus. La latence totale médiane était de 21,01 s pour les réponses et de 2,04 s pour les refus. La recherche sans référence explicite a classé l’article 143 du Code du travail en première position, avec une similarité cosinus de 0,648. Pytest a exécuté 26 tests avec succès.
 
 ## Roadmap
 
