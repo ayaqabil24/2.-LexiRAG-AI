@@ -1,0 +1,63 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{url}
+\renewcommand{\abstractname}{Résumé}
+\renewcommand{\refname}{Références}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{2em}
+\title{\textbf{LexiRAG AI}\\Assistant de recherche sur un corpus réglementaire marocain}
+\author{Projet académique n\textsuperscript{o} 40\\Module Déploiement d'applications intelligentes}
+\date{Année universitaire 2026--2027}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+LexiRAG AI relie la recherche sémantique à la vérification des sources pour répondre en français et en arabe. Le corpus regroupe 14 fichiers PDF institutionnels et 4\,255 passages indexés. Un test bilingue de 30 questions, gelé avant inférence à l'étape 7, obtient 27 réponses automatiquement jugées exactes sur 30. La livraison présente les conditions de cette mesure, les limites de traduction et le périmètre validé localement.
+\end{abstract}
+
+\section{Problématique et objectifs}
+Les textes réglementaires marocains existent en plusieurs éditions et langues. Un assistant documentaire doit rendre ses affirmations traçables à la bonne version, à l'article et aux pages pertinentes. Le projet combine une recherche sémantique, un contrôle des preuves et un refus explicite lorsque les sources sont insuffisantes. L'outil fournit une assistance documentaire et conserve un avertissement juridique.
+
+\section{Données et méthode}
+L'inventaire identifie chaque fichier par son URL d'origine et son SHA-256. Les ressources comprennent la Constitution, le Code de commerce et la loi 09-08, parmi les autres textes documentés \cite{sgg,adala,cndp,inventaire}. DVC suit les PDF, la préparation et l'index. Sur 1\,268 pages, 1\,139 sont exploitables par la chaîne, 124 sont candidates à l'OCR et 5 nécessitent une revue d'encodage. Les deux dernières catégories ne contribuent pas à l'index.
+
+L'extraction PyPDF conserve les références et les positions de pages. Le découpage suit les articles et produit des passages indexés par BGE-M3 dans ChromaDB. Qwen3, exécuté par Ollama et appelé via LangChain, sélectionne les preuves parmi les passages retenus. Les références sont réassemblées à partir des métadonnées. Le modèle optimisé est servi via l'alias \texttt{champion} de MLflow. La version 2 applique un seuil cosinus de 0,48 et une limite de récupération de 1 passage.
+
+\section{Protocole et résultats}
+Seize essais de recherche d'hyperparamètres se basent sur le jeu de développement de l'étape 5. Le test de l'étape 7 est indépendant. Il contient quinze paires de questions en français et en arabe. Les chiffres ci-dessous concernent cette configuration évaluée, sans réexécution complète du test après le changement de politique linguistique du profil Docker \cite{evaluation}.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\textbf{Mesure de l'étape 7} & \textbf{Résultat}\\ \hline
+Exactitude automatique globale & 27/30\\
+Exactitude parmi les questions couvertes & 21/24\\
+Recall@1 parmi les questions couvertes & 24/24\\
+Validité des citations émises & 42/42\\
+Refus des cas hors corpus & 6/6\\
+Temps médian, temps P95 & 19,07 s, 40,47 s\\
+\end{tabular}
+\end{center}
+
+La grille automatique donne 15/15 en français et 12/15 en arabe. Le sous-groupe dépendant d'une source française concentre les écarts. Deux traductions arabes ont présenté des erreurs de terminologie ou de fidélité. Le profil Docker refuse les traductions dépourvues de preuve dans la langue demandée. Les faibles effectifs et la composition du corpus limitent la généralisation des chiffres.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/groupes.png}
+\caption{Comparaison par langue et domaine, protocole de l'étape 7. Voir les dénominateurs dans le rapport d'évaluation.}
+\label{fig:groupes}
+\end{figure}
+
+\section{Déploiement et exploitation}
+Docker Compose assemble la pile locale avec FastAPI, le relais web, MLflow, Ollama et ChromaDB. Prometheus et Grafana supervisent les services et les indicateurs agrégés. Une interruption réelle de FastAPI déclenche une alerte puis son retour à l'état normal. La vérification des volumes confirme la conservation des séries et du tableau provisionné. Le rollback a chargé les versions 2 et 1 depuis un alias d'essai et a préservé le champion de service \cite{monitoring}.
+
+Les services restent accessibles localement. Le déploiement distant est documenté sans mise en service. GitHub Actions a été vérifié localement sans exécution sur GitHub. L'audit final a relevé 50 tests réussis. L'archive livre les sources et les preuves, tandis que les ressources volumineuses et les secrets sont décrits séparément.
+
+\section{Discussion et perspectives}
+Les latences restent élevées. Au test de l'étape 10 sur les mêmes cas, la médiane HTTP est passée de 33,26 à 36,69 secondes. L'optimisation n'a pas démontré de gain global d'inférence. La visibilité des métriques et la disponibilité du système pendant la génération se sont améliorées sans changer le modèle. Les priorités de recherche sont l'évaluation sous charge, l'OCR contrôlé, la validation humaine des traductions juridiques et la collecte de jeux annotés supplémentaires.
+
+\clearpage
+\input{references.tex}
+\end{document}

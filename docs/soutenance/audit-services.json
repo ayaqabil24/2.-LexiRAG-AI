@@ -1,0 +1,46 @@
+{
+  "mlflow_trials_finished": 16,
+  "registry_aliases": {
+    "baseline": "1",
+    "challenger": "2",
+    "champion": "2",
+    "previous": "1",
+    "validation": "1",
+    "validation-previous": "2"
+  },
+  "model": {
+    "name": "LexiRAG-AI",
+    "alias": "champion",
+    "version": "2",
+    "generator": "qwen3:1.7b",
+    "embedding_model": "bge-m3:latest",
+    "generator_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "corpus_sha256": "4ea6c1db90fcb38ed7a8c3cd79ecafc42265286e509116627b70e8aef01ce2b0",
+    "threshold": 0.48,
+    "top_k": 1
+  },
+  "api_health": {
+    "status": "ok",
+    "services": {
+      "api": "up",
+      "mlflow": "up",
+      "ollama": "up",
+      "chroma": "up"
+    }
+  },
+  "web_status": {
+    "status": "ready",
+    "model_version": "2"
+  },
+  "prometheus_targets": {
+    "lexirag-api": "up",
+    "api": "up",
+    "ollama": "up",
+    "mlflow": "up",
+    "web": "up"
+  },
+  "active_alerts": 0,
+  "grafana_dashboard": "LexiRAG AI Monitoring",
+  "grafana_panels": 11
+}
