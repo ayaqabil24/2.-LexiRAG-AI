@@ -1,0 +1,617 @@
+{
+  "before": [
+    {
+      "language": "fr",
+      "status": "answered",
+      "reason": null,
+      "model_version": "2",
+      "api_seconds": 32.81069364399991,
+      "retrieval_seconds": 9.960679106000498,
+      "generation_seconds": 22.74919781599965,
+      "best_similarity": 0.6209245920181274,
+      "http_seconds": 32.892130300000645,
+      "citations": [
+        "15-95:1"
+      ]
+    },
+    {
+      "language": "ar",
+      "status": "answered",
+      "reason": null,
+      "model_version": "2",
+      "api_seconds": 62.0604919489997,
+      "retrieval_seconds": 6.083554581000499,
+      "generation_seconds": 55.8824955959999,
+      "best_similarity": 0.7085041403770447,
+      "http_seconds": 62.144383499999094,
+      "citations": [
+        "09-08:1"
+      ]
+    },
+    {
+      "language": "fr",
+      "status": "refused",
+      "reason": "below_threshold",
+      "model_version": "2",
+      "api_seconds": 10.536931534999894,
+      "retrieval_seconds": 10.432036410000364,
+      "generation_seconds": 0.0,
+      "best_similarity": 0.3374401926994324,
+      "http_seconds": 10.691889200001242,
+      "citations": []
+    },
+    {
+      "language": "fr",
+      "status": "answered",
+      "reason": null,
+      "model_version": "2",
+      "api_seconds": 33.44131466699946,
+      "retrieval_seconds": 10.379480165000132,
+      "generation_seconds": 23.017403781000212,
+      "best_similarity": 0.6209245920181274,
+      "http_seconds": 33.63755570000103,
+      "citations": [
+        "15-95:1"
+      ]
+    },
+    {
+      "language": "ar",
+      "status": "answered",
+      "reason": null,
+      "model_version": "2",
+      "api_seconds": 38.20265172600011,
+      "retrieval_seconds": 5.235370175999378,
+      "generation_seconds": 32.93797135400018,
+      "best_similarity": 0.7085041403770447,
+      "http_seconds": 38.27654480000092,
+      "citations": [
+        "09-08:1"
+      ]
+    },
+    {
+      "language": "fr",
+      "status": "refused",
+      "reason": "below_threshold",
+      "model_version": "2",
+      "api_seconds": 2.6438511129999824,
+      "retrieval_seconds": 2.6046467719997963,
+      "generation_seconds": 0.0,
+      "best_similarity": 0.3374401926994324,
+      "http_seconds": 2.7198729000010644,
+      "citations": []
+    }
+  ],
+  "after": [
+    {
+      "language": "fr",
+      "status": "answered",
+      "reason": null,
+      "model_version": "2",
+      "api_seconds": 52.816373907000525,
+      "retrieval_seconds": 27.79203471799974,
+      "generation_seconds": 24.987986592000198,
+      "best_similarity": 0.6209245920181274,
+      "http_seconds": 52.85900000000038,
+      "citations": [
+        "15-95:1"
+      ]
+    },
+    {
+      "language": "ar",
+      "status": "answered",
+      "reason": null,
+      "model_version": "2",
+      "api_seconds": 49.19050535800034,
+      "retrieval_seconds": 7.63987431500027,
+      "generation_seconds": 41.5134854099997,
+      "best_similarity": 0.7085041403770447,
+      "http_seconds": 49.20299999999952,
+      "citations": [
+        "09-08:1"
+      ]
+    },
+    {
+      "language": "fr",
+      "status": "refused",
+      "reason": "below_threshold",
+      "model_version": "2",
+      "api_seconds": 4.522249984999689,
+      "retrieval_seconds": 4.494354870999814,
+      "generation_seconds": 0.0,
+      "best_similarity": 0.3374401926994324,
+      "http_seconds": 4.563000000000102,
+      "citations": []
+    },
+    {
+      "language": "fr",
+      "status": "answered",
+      "reason": null,
+      "model_version": "2",
+      "api_seconds": 24.151931608999803,
+      "retrieval_seconds": 3.952367728000354,
+      "generation_seconds": 20.154794000000038,
+      "best_similarity": 0.6209245920181274,
+      "http_seconds": 24.171000000000276,
+      "citations": [
+        "15-95:1"
+      ]
+    },
+    {
+      "language": "ar",
+      "status": "answered",
+      "reason": null,
+      "model_version": "2",
+      "api_seconds": 54.08302577500035,
+      "retrieval_seconds": 5.7425759030002155,
+      "generation_seconds": 48.31411846799983,
+      "best_similarity": 0.7085041403770447,
+      "http_seconds": 54.11000000000058,
+      "citations": [
+        "09-08:1"
+      ]
+    },
+    {
+      "language": "fr",
+      "status": "refused",
+      "reason": "below_threshold",
+      "model_version": "2",
+      "api_seconds": 5.168495643000824,
+      "retrieval_seconds": 5.1425598140003785,
+      "generation_seconds": 0.0,
+      "best_similarity": 0.3374401926994324,
+      "http_seconds": 5.171999999998661,
+      "citations": []
+    }
+  ],
+  "collected": {
+    "by_language": [
+      {
+        "metric": {
+          "language": "fr"
+        },
+        "value": [
+          1796852094.868,
+          "4"
+        ]
+      },
+      {
+        "metric": {
+          "language": "ar"
+        },
+        "value": [
+          1796852094.868,
+          "2"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "metric": {},
+        "value": [
+          1796852094.871,
+          "2"
+        ]
+      }
+    ],
+    "similarity": [
+      {
+        "metric": {
+          "language": "fr"
+        },
+        "value": [
+          1796852094.874,
+          "4"
+        ]
+      },
+      {
+        "metric": {
+          "language": "ar"
+        },
+        "value": [
+          1796852094.874,
+          "2"
+        ]
+      }
+    ],
+    "latency_count": [
+      {
+        "metric": {},
+        "value": [
+          1796852094.881,
+          "6"
+        ]
+      }
+    ],
+    "http": [
+      {
+        "metric": {
+          "code": "200"
+        },
+        "value": [
+          1796852094.883,
+          "6"
+        ]
+      },
+      {
+        "metric": {
+          "code": "401"
+        },
+        "value": [
+          1796852094.883,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "code": "422"
+        },
+        "value": [
+          1796852094.883,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "code": "500"
+        },
+        "value": [
+          1796852094.883,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "code": "502"
+        },
+        "value": [
+          1796852094.883,
+          "0"
+        ]
+      },
+      {
+        "metric": {
+          "code": "503"
+        },
+        "value": [
+          1796852094.883,
+          "0"
+        ]
+      }
+    ],
+    "champion": [
+      {
+        "metric": {
+          "__name__": "lexirag_champion_info",
+          "instance": "api:8000",
+          "job": "lexirag-api",
+          "version": "2"
+        },
+        "value": [
+          1796852094.886,
+          "1"
+        ]
+      }
+    ],
+    "corpus": [
+      {
+        "metric": {
+          "__name__": "lexirag_corpus_info",
+          "instance": "api:8000",
+          "job": "lexirag-api",
+          "sha256": "4ea6c1db90fcb38ed7a8c3cd79ecafc42265286e509116627b70e8aef01ce2b0"
+        },
+        "value": [
+          1796852094.888,
+          "1"
+        ]
+      }
+    ],
+    "rss": [
+      {
+        "metric": {
+          "__name__": "process_resident_memory_bytes",
+          "instance": "api:8000",
+          "job": "lexirag-api"
+        },
+        "value": [
+          1796852094.891,
+          "241819648"
+        ]
+      }
+    ],
+    "cpu": [
+      {
+        "metric": {
+          "__name__": "process_cpu_seconds_total",
+          "instance": "api:8000",
+          "job": "lexirag-api"
+        },
+        "value": [
+          1796852094.896,
+          "14.370000000000001"
+        ]
+      }
+    ]
+  },
+  "inference-profile": {
+    "readiness_during_inference_seconds": 0.06199999999989814,
+    "readiness_http": 200,
+    "container_stats": [
+      {
+        "Name": "lexirag-api-1",
+        "CPUPerc": "1.43%",
+        "MemUsage": "252.5MiB / 7.656GiB",
+        "MemPerc": "3.22%",
+        "NetIO": "41.5MB / 350kB",
+        "BlockIO": "90.1MB / 109MB",
+        "PIDs": "34"
+      },
+      {
+        "Name": "lexirag-web-1",
+        "CPUPerc": "0.27%",
+        "MemUsage": "43.49MiB / 7.656GiB",
+        "MemPerc": "0.55%",
+        "NetIO": "28.7kB / 29.4kB",
+        "BlockIO": "1.41MB / 2.09MB",
+        "PIDs": "6"
+      },
+      {
+        "Name": "lexirag-mlflow-1",
+        "CPUPerc": "1.89%",
+        "MemUsage": "1.566GiB / 7.656GiB",
+        "MemPerc": "20.45%",
+        "NetIO": "110kB / 41.4MB",
+        "BlockIO": "78.7MB / 376MB",
+        "PIDs": "182"
+      },
+      {
+        "Name": "lexirag-ollama-1",
+        "CPUPerc": "90.59%",
+        "MemUsage": "3.762GiB / 7.656GiB",
+        "MemPerc": "49.14%",
+        "NetIO": "206kB / 686kB",
+        "BlockIO": "10.5GB / 126MB",
+        "PIDs": "25"
+      },
+      {
+        "Name": "lexirag-prometheus-1",
+        "CPUPerc": "0.00%",
+        "MemUsage": "32.51MiB / 7.656GiB",
+        "MemPerc": "0.41%",
+        "NetIO": "318kB / 72.9kB",
+        "BlockIO": "72.9MB / 709kB",
+        "PIDs": "13"
+      },
+      {
+        "Name": "lexirag-blackbox-1",
+        "CPUPerc": "0.74%",
+        "MemUsage": "17.61MiB / 7.656GiB",
+        "MemPerc": "0.22%",
+        "NetIO": "120kB / 113kB",
+        "BlockIO": "23.1MB / 147kB",
+        "PIDs": "13"
+      },
+      {
+        "Name": "lexirag-grafana-1",
+        "CPUPerc": "0.37%",
+        "MemUsage": "98.41MiB / 7.656GiB",
+        "MemPerc": "1.26%",
+        "NetIO": "145kB / 11.1MB",
+        "BlockIO": "26.9MB / 4.53MB",
+        "PIDs": "14"
+      }
+    ],
+    "elapsed_from_request_start": 5.0
+  },
+  "monitoring": {
+    "executed_at": "2026-12-09T21:36:15.706279+00:00",
+    "targets": {
+      "lexirag-api": "up",
+      "mlflow": "up",
+      "web": "up",
+      "api": "up",
+      "ollama": "up"
+    },
+    "probes": [
+      {
+        "metric": {
+          "__name__": "probe_success",
+          "instance": "mlflow",
+          "job": "lexirag-probes",
+          "service": "mlflow"
+        },
+        "value": [
+          1796851894.413,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "probe_success",
+          "instance": "ollama",
+          "job": "lexirag-probes",
+          "service": "ollama"
+        },
+        "value": [
+          1796851894.413,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "probe_success",
+          "instance": "api",
+          "job": "lexirag-probes",
+          "service": "api"
+        },
+        "value": [
+          1796851894.413,
+          "1"
+        ]
+      },
+      {
+        "metric": {
+          "__name__": "probe_success",
+          "instance": "web",
+          "job": "lexirag-probes",
+          "service": "web"
+        },
+        "value": [
+          1796851894.413,
+          "1"
+        ]
+      }
+    ],
+    "alert": {
+      "name": "LexiRAGAPIDown",
+      "firing_after_seconds": 48.13999999999942,
+      "resolved_after_start_seconds": 18.04699999999866,
+      "final": "inactive"
+    },
+    "dashboard_panels": 11,
+    "dashboard_uid": "lexirag-monitoring",
+    "persisted": true,
+    "stats": [
+      {
+        "Name": "lexirag-api-1",
+        "CPUPerc": "0.18%",
+        "MemUsage": "321.9MiB / 7.656GiB",
+        "MemPerc": "4.11%",
+        "NetIO": "41.3MB / 110kB",
+        "BlockIO": "192MB / 24.1MB",
+        "PIDs": "33"
+      },
+      {
+        "Name": "lexirag-web-1",
+        "CPUPerc": "0.16%",
+        "MemUsage": "39.85MiB / 7.656GiB",
+        "MemPerc": "0.51%",
+        "NetIO": "58.6kB / 57.9kB",
+        "BlockIO": "1.58MB / 5.86MB",
+        "PIDs": "6"
+      },
+      {
+        "Name": "lexirag-mlflow-1",
+        "CPUPerc": "2.08%",
+        "MemUsage": "1.375GiB / 7.656GiB",
+        "MemPerc": "17.96%",
+        "NetIO": "197kB / 82.7MB",
+        "BlockIO": "122MB / 583MB",
+        "PIDs": "187"
+      },
+      {
+        "Name": "lexirag-ollama-1",
+        "CPUPerc": "0.00%",
+        "MemUsage": "2.358GiB / 7.656GiB",
+        "MemPerc": "30.80%",
+        "NetIO": "239kB / 804kB",
+        "BlockIO": "10.8GB / 126MB",
+        "PIDs": "14"
+      },
+      {
+        "Name": "lexirag-prometheus-1",
+        "CPUPerc": "0.38%",
+        "MemUsage": "28MiB / 7.656GiB",
+        "MemPerc": "0.36%",
+        "NetIO": "19.6kB / 3.67kB",
+        "BlockIO": "45.7MB / 0B",
+        "PIDs": "13"
+      },
+      {
+        "Name": "lexirag-blackbox-1",
+        "CPUPerc": "0.42%",
+        "MemUsage": "19.41MiB / 7.656GiB",
+        "MemPerc": "0.25%",
+        "NetIO": "213kB / 203kB",
+        "BlockIO": "23.9MB / 283kB",
+        "PIDs": "13"
+      },
+      {
+        "Name": "lexirag-grafana-1",
+        "CPUPerc": "0.53%",
+        "MemUsage": "95.3MiB / 7.656GiB",
+        "MemPerc": "1.22%",
+        "NetIO": "4.53kB / 9.35kB",
+        "BlockIO": "97.2MB / 152kB",
+        "PIDs": "15"
+      }
+    ]
+  },
+  "ollama-token-counts": [
+    {
+      "eval_ms": 3267.6,
+      "generated_tokens": 39
+    },
+    {
+      "eval_ms": 12771.53,
+      "generated_tokens": 89
+    },
+    {
+      "eval_ms": 2797.91,
+      "generated_tokens": 39
+    },
+    {
+      "eval_ms": 15674.14,
+      "generated_tokens": 89
+    }
+  ],
+  "other-containers": {
+    "count": 12,
+    "changed": 0
+  },
+  "chroma-check": {
+    "sha256": "98211122a03325e87d1c519fbbd912d35cc32d4d45eda7634513526a78d19217",
+    "matches_stage8": true
+  },
+  "rollback": {
+    "before": "2",
+    "after": "1",
+    "first_prediction": "refused",
+    "restored_prediction": "refused",
+    "champion": "2",
+    "champion_preserved": true,
+    "temporary_aliases_removed": true
+  },
+  "pytest": {
+    "passed": 50,
+    "seconds": 117.21,
+    "live_api_enabled": true
+  },
+  "benchmark_cases": [
+    "commerce-fr",
+    "donnees-personnelles-ar",
+    "hors-corpus-fr"
+  ],
+  "ollama_load_diagnostic": [
+    {
+      "model": "qwen3:1.7b",
+      "phase": "cold",
+      "load_duration": 22030228397,
+      "total_duration": 27502083871,
+      "eval_count": 12,
+      "prompt_eval_count": 32
+    },
+    {
+      "model": "qwen3:1.7b",
+      "phase": "warm",
+      "load_duration": 19862328,
+      "total_duration": 2714043909,
+      "eval_count": 12,
+      "prompt_eval_count": 32
+    },
+    {
+      "model": "bge-m3:latest",
+      "phase": "cold",
+      "load_duration": 12035626158,
+      "total_duration": 12645426403,
+      "prompt_eval_count": 17
+    },
+    {
+      "model": "bge-m3:latest",
+      "phase": "warm",
+      "load_duration": 3365704,
+      "total_duration": 542779563,
+      "prompt_eval_count": 17
+    }
+  ]
+}

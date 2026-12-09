@@ -1,0 +1,9 @@
+NAME                   IMAGE                            COMMAND                  SERVICE      CREATED          STATUS                             PORTS
+lexirag-api-1          lexirag-api:local                "python -m uvicorn l…"   api          6 minutes ago    Up 30 seconds (healthy)            127.0.0.1:8000->8000/tcp
+lexirag-blackbox-1     prom/blackbox-exporter:v0.27.0   "/bin/blackbox_expor…"   blackbox     6 minutes ago    Up 6 minutes (healthy)             9115/tcp
+lexirag-grafana-1      grafana/grafana:12.1.1           "/run.sh"                grafana      4 minutes ago    Up 10 seconds (health: starting)   127.0.0.1:3000->3000/tcp
+lexirag-mlflow-1       lexirag-api:local                "mlflow server --hos…"   mlflow       6 minutes ago    Up 6 minutes (healthy)             127.0.0.1:5000->5000/tcp
+lexirag-ollama-1       ollama/ollama:0.40.21            "/bin/ollama serve"      ollama       50 minutes ago   Up 38 minutes (healthy)            11434/tcp
+lexirag-prometheus-1   prom/prometheus:v3.5.0           "/bin/prometheus --c…"   prometheus   6 minutes ago    Up 10 seconds (health: starting)   127.0.0.1:9090->9090/tcp
+lexirag-seed-1         lexirag-api:local                "python /app/deploy/…"   seed         6 minutes ago    Exited (0) 30 seconds ago
+lexirag-web-1          lexirag-api:local                "python -m uvicorn a…"   web          6 minutes ago    Up 5 minutes (healthy)             127.0.0.1:8080->8080/tcp

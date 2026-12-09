@@ -6,13 +6,13 @@ from apps.web import server
 
 def test_public_page_has_no_api_key(monkeypatch):
     monkeypatch.setenv("LEXIRAG_API_KEY", "server-only-test-key")
-    client = TestClient(server.app, base_url="http://localhost")
-    assert client.get('/', headers={'Host': 'other.test'}).status_code == 400
-    for path in ("/", "/assets/chat.js"):
-        response = client.get(path)
-        assert response.status_code == 200
-        assert "server-only-test-key" not in response.text
-        assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
+    with TestClient(server.app, base_url="http://localhost") as client:
+        assert client.get('/', headers={'Host': 'other.test'}).status_code == 400
+        for path in ("/", "/assets/chat.js"):
+            response = client.get(path)
+            assert response.status_code == 200
+            assert "server-only-test-key" not in response.text
+            assert "frame-ancestors 'none'" in response.headers["Content-Security-Policy"]
 
 
 def test_relay_only_sends_server_key_upstream(monkeypatch):
@@ -27,11 +27,11 @@ def test_relay_only_sends_server_key_upstream(monkeypatch):
 
     monkeypatch.setattr(server.httpx, "AsyncClient",
                         lambda **options: real_client(transport=httpx.MockTransport(upstream), **options))
-    client = TestClient(server.app, base_url="http://localhost")
-    payload = {"question": "Question", "language": "ar"}
-    assert client.post("/chat/predict", json=payload).json()["reason"] == "translation_not_verified"
-    assert client.post("/chat/predict", json=payload, headers={"Origin": "https://other.test"}).status_code == 403
-    assert client.post("/chat/predict", json={"question": ""}).status_code == 422
+    with TestClient(server.app, base_url="http://localhost") as client:
+        payload = {"question": "Question", "language": "ar"}
+        assert client.post("/chat/predict", json=payload).json()["reason"] == "translation_not_verified"
+        assert client.post("/chat/predict", json=payload, headers={"Origin": "https://other.test"}).status_code == 403
+        assert client.post("/chat/predict", json={"question": ""}).status_code == 422
 
 
 def test_relay_masks_connection_and_timeout_errors(monkeypatch):
@@ -45,7 +45,7 @@ def test_relay_masks_connection_and_timeout_errors(monkeypatch):
 
     monkeypatch.setattr(server.httpx, "AsyncClient",
                         lambda **options: real_client(transport=httpx.MockTransport(broken), **options))
-    client = TestClient(server.app, base_url="http://localhost")
-    assert client.get("/chat/status").json() == {"code": "unavailable"}
-    response = client.post("/chat/predict", json={"question": "Question"})
-    assert response.status_code == 504 and response.json() == {"code": "timeout"}
+    with TestClient(server.app, base_url="http://localhost") as client:
+        assert client.get("/chat/status").json() == {"code": "unavailable"}
+        response = client.post("/chat/predict", json={"question": "Question"})
+        assert response.status_code == 504 and response.json() == {"code": "timeout"}

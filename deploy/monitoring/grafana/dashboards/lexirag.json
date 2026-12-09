@@ -1,0 +1,468 @@
+{
+  "uid": "lexirag-monitoring",
+  "title": "LexiRAG AI Monitoring",
+  "tags": [
+    "lexirag",
+    "rag",
+    "mlops"
+  ],
+  "schemaVersion": 41,
+  "timezone": "browser",
+  "editable": false,
+  "refresh": "15s",
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Disponibilité des services",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "probe_success{job=\"lexirag-probes\"} or lexirag_service_up{service=\"chroma\"}",
+          "legendFormat": "{{service}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "mappings": [
+            {
+              "type": "value",
+              "options": {
+                "0": {
+                  "text": "Indisponible",
+                  "color": "red"
+                },
+                "1": {
+                  "text": "Disponible",
+                  "color": "green"
+                }
+              }
+            }
+          ]
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Champion MLflow",
+      "type": "table",
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "lexirag_champion_info",
+          "legendFormat": "{{version}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": true,
+          "format": "table"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "transformations": [
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true,
+              "Value": true,
+              "__name__": true,
+              "instance": true,
+              "job": true
+            },
+            "renameByName": {
+              "version": "Version"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Prédictions HTTP, total",
+      "type": "stat",
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(lexirag_http_requests_total{route=\"/predict\"})",
+          "legendFormat": "Total",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Requêtes par langue",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (language) (increase(lexirag_predictions_total[$__rate_interval]))",
+          "legendFormat": "{{language}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 5,
+      "title": "Succès et erreurs HTTP",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * sum(rate(lexirag_http_requests_total{route=\"/predict\",code=~\"2..\"}[$__rate_interval])) / sum(rate(lexirag_http_requests_total{route=\"/predict\"}[$__rate_interval]))",
+          "legendFormat": "Succès (2xx)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "100 * sum(rate(lexirag_http_requests_total{route=\"/predict\",code=~\"[45]..\"}[$__rate_interval])) / sum(rate(lexirag_http_requests_total{route=\"/predict\"}[$__rate_interval]))",
+          "legendFormat": "Erreurs (4xx/5xx)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 6,
+      "title": "Taux de refus",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "100 * sum(rate(lexirag_predictions_total{outcome=\"refused\"}[$__rate_interval])) / sum(rate(lexirag_predictions_total[$__rate_interval]))",
+          "legendFormat": "Refus",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 7,
+      "title": "Latences de prédiction",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(lexirag_prediction_seconds_sum[$__rate_interval])) / sum(rate(lexirag_prediction_seconds_count[$__rate_interval]))",
+          "legendFormat": "Moyenne",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        },
+        {
+          "refId": "B",
+          "expr": "histogram_quantile(0.5,sum by (le) (rate(lexirag_prediction_seconds_bucket[$__rate_interval])))",
+          "legendFormat": "Médiane estimée",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        },
+        {
+          "refId": "C",
+          "expr": "histogram_quantile(0.95,sum by (le) (rate(lexirag_prediction_seconds_bucket[$__rate_interval])))",
+          "legendFormat": "P95 estimé",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 8,
+      "title": "Distribution du meilleur cosinus",
+      "type": "heatmap",
+      "description": "L’axe représente le cosinus + 1. Les refus sans recherche sont hors histogramme.",
+      "gridPos": {
+        "x": 0,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (le) (rate(lexirag_similarity_shifted_bucket[$__rate_interval]))",
+          "legendFormat": "{{le}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false,
+          "format": "heatmap"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {
+        "calculate": false
+      }
+    },
+    {
+      "id": 9,
+      "title": "Similarité moyenne, FR et AR",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 24,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (language) (rate(lexirag_similarity_shifted_sum[$__rate_interval])) / sum by (language) (rate(lexirag_similarity_shifted_count[$__rate_interval])) - 1",
+          "legendFormat": "{{language}}",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 10,
+      "title": "CPU du processus API",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "rate(process_cpu_seconds_total{job=\"lexirag-api\"}[$__rate_interval])",
+          "legendFormat": "Cœurs utilisés",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "options": {}
+    },
+    {
+      "id": 11,
+      "title": "Mémoire résidente du processus API",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 32,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "lexirag-prometheus"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "process_resident_memory_bytes{job=\"lexirag-api\"}",
+          "legendFormat": "RSS",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "lexirag-prometheus"
+          },
+          "instant": false
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "bytes"
+        },
+        "overrides": []
+      },
+      "options": {}
+    }
+  ]
+}

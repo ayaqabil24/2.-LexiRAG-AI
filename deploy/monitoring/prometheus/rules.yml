@@ -1,0 +1,66 @@
+groups:
+  - name: lexirag
+    rules:
+      - alert: LexiRAGAPIDown
+        expr: >-
+          (up{job="lexirag-api"} == 0) or absent(up{job="lexirag-api"})
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "Collecte de l’API indisponible ou authentification du collecteur invalide."
+      - alert: LexiRAGOllamaDown
+        expr: >-
+          (probe_success{job="lexirag-probes",service="ollama"} == 0) or absent(probe_success{job="lexirag-probes",service="ollama"})
+        for: 30s
+        labels: {severity: critical}
+        annotations:
+          summary: "Le service Ollama ne répond plus à la sonde."
+      - alert: LexiRAGHighP95
+        expr: >-
+          histogram_quantile(0.95, sum by (le) (rate(lexirag_prediction_seconds_bucket[15m]))) > 90 and sum(increase(lexirag_prediction_seconds_count[15m])) >= 20
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "P95 des prédictions supérieur à 90 secondes."
+      - alert: LexiRAGHighHttpErrors
+        expr: >-
+          sum(rate(lexirag_http_requests_total{route="/predict",code=~"5.."}[15m])) / clamp_min(sum(rate(lexirag_http_requests_total{route="/predict"}[15m])), 0.000001) > 0.05 and sum(increase(lexirag_http_requests_total{route="/predict"}[15m])) >= 20
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "Plus de 5 % de réponses HTTP 5xx sur les prédictions."
+      - alert: LexiRAGHighRefusal
+        expr: >-
+          sum(rate(lexirag_predictions_total{outcome="refused"}[1h])) / clamp_min(sum(rate(lexirag_predictions_total[1h])), 0.000001) > 0.35 and sum(increase(lexirag_predictions_total[1h])) >= 20
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "La part de refus dépasse 35 %."
+      - alert: LexiRAGLowSimilarity
+        expr: >-
+          ((sum by (language) (rate(lexirag_similarity_shifted_sum{language="fr"}[1h])) / clamp_min(sum by (language) (rate(lexirag_similarity_shifted_count{language="fr"}[1h])), 0.000001) - 1 < 0.55) or (sum by (language) (rate(lexirag_similarity_shifted_sum{language="ar"}[1h])) / clamp_min(sum by (language) (rate(lexirag_similarity_shifted_count{language="ar"}[1h])), 0.000001) - 1 < 0.52)) and on (language) sum by (language) (increase(lexirag_similarity_shifted_count[1h])) >= 20
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Le score moyen diminue dans une langue. Examiner la composition du trafic."
+      - alert: LexiRAGLanguageShift
+        expr: >-
+          abs(sum(rate(lexirag_predictions_total{language="ar"}[1h])) / clamp_min(sum(rate(lexirag_predictions_total[1h])), 0.000001) - 0.5) > 0.25 and sum(increase(lexirag_predictions_total[1h])) >= 20
+        for: 5m
+        labels: {severity: info}
+        annotations:
+          summary: "La part arabe s’écarte de plus de 25 points du jeu apparié de référence."
+      - alert: LexiRAGCorpusChanged
+        expr: >-
+          count(count_over_time(lexirag_corpus_info[24h])) > 1
+        for: 1m
+        labels: {severity: info}
+        annotations:
+          summary: "Le corpus déclaré par le champion a changé. Vérifier la traçabilité DVC."
+      - alert: LexiRAGApiResources
+        expr: >-
+          process_resident_memory_bytes{job="lexirag-api"} > 1073741824 or rate(process_cpu_seconds_total{job="lexirag-api"}[5m]) > 1.5
+        for: 5m
+        labels: {severity: warning}
+        annotations:
+          summary: "Le processus API utilise plus de 1 Gio de mémoire ou 1,5 cœur CPU."

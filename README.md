@@ -284,6 +284,20 @@ $env:LEXIRAG_API_TEST_PORT = '18000'
 [Rapport de validation et captures](evaluation/stage9/REPORT.md)
 
 
+## Étape 10 — Supervision et maintenance MLOps
+
+Le profil Compose `monitoring` démarre Prometheus, Blackbox Exporter et Grafana. Préparer les secrets locaux avec `scripts/prepare_monitoring.py` en utilisant la même clé que FastAPI. Le tableau est accessible depuis [Grafana](http://127.0.0.1:3000/d/lexirag-monitoring/lexirag-ai-monitoring). Les métriques agrégées s’appuient sur la variante authentifiée `/metrics?format=prometheus`. Le contrat JSON de `/metrics` reste disponible.
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+.\.venv\Scripts\python.exe scripts/prepare_monitoring.py
+docker compose build api
+docker compose --profile monitoring up -d --wait --wait-timeout 300
+```
+
+[Procédures, seuils et stratégie de déploiement](deploy/monitoring/OPERATIONS.md) · [Rapport de validation](evaluation/stage10/REPORT.md)
+
+
 ## Roadmap
 
 1. **Socle** — structurer le dépôt, initialiser Git et Python, préparer les dépendances.
@@ -293,4 +307,4 @@ $env:LEXIRAG_API_TEST_PORT = '18000'
 5. **Application et observabilité** — développer FastAPI et Streamlit, puis suivre la qualité avec Evidently AI.
 6. **Livraison** — tester avec Pytest, déployer avec Docker et préparer le rapport et la présentation.
 
-Étape actuelle — interface web et automatisation CI.
+Étape actuelle — supervision et maintenance MLOps.

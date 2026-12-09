@@ -12,9 +12,11 @@ from uuid import uuid4
 
 from fastapi import Depends, FastAPI, Request, Security
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
+from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 from fastapi.security import APIKeyHeader
 
+from lexirag.api.telemetry import Telemetry
 from lexirag.api.runtime import InvalidPrediction, ModelRuntime, Settings, Unavailable
 from lexirag.api.schemas import ErrorBody, Health, MetricsReport, ModelInfo, Prediction, Question, Readiness
 
@@ -93,6 +95,7 @@ def create_app(settings: Settings | None = None, runtime_factory=ModelRuntime) -
         service = runtime_factory(config)
         instance.state.runtime = service
         instance.state.metrics = Metrics()
+        instance.state.telemetry = Telemetry()
         instance.state.key_digest = sha256(config.api_key.get_secret_value().encode("utf-8")).digest()
         try:
             yield
@@ -118,6 +121,9 @@ def create_app(settings: Settings | None = None, runtime_factory=ModelRuntime) -
         response.headers["X-Request-ID"] = request_id
         request.app.state.metrics.record_request(response.status_code)
         route = request.scope.get("route")
+        route_name = getattr(route, "path", "unmatched")
+        if route_name not in {"/metrics", "/health", "/ready"}:
+            request.app.state.telemetry.http.labels(route_name, str(response.status_code)).inc()
         LOGGER.info(json.dumps({
             "event": "http_request",
             "request_id": request_id,
@@ -147,13 +153,18 @@ def create_app(settings: Settings | None = None, runtime_factory=ModelRuntime) -
         return error(request, 502, "invalid_prediction", "Réponse du modèle invalide.")
 
     @app.get("/health", response_model=Health, tags=["Exploitation"])
-    def health(service: ModelRuntime = Depends(runtime)):
-        return service.health()
+    def health(request: Request, service: ModelRuntime = Depends(runtime)):
+        health_state = service.health()
+        for name, state in health_state.services.items():
+            request.app.state.telemetry.services.labels(name).set(state == "up")
+        return health_state
 
     @app.get("/ready", response_model=Readiness, responses=PROTECTED, tags=["Exploitation"],
              dependencies=[Depends(require_key)])
-    def ready(service: ModelRuntime = Depends(runtime)):
-        return Readiness(model_version=service.info().version)
+    def ready(request: Request, service: ModelRuntime = Depends(runtime)):
+        model = service.info()
+        request.app.state.telemetry.record_model(model)
+        return Readiness(model_version=model.version)
 
     @app.get("/model/info", response_model=ModelInfo, responses=PROTECTED, tags=["Modèle"],
              dependencies=[Depends(require_key)])
@@ -162,7 +173,9 @@ def create_app(settings: Settings | None = None, runtime_factory=ModelRuntime) -
 
     @app.get("/metrics", response_model=MetricsReport, responses=PROTECTED, tags=["Exploitation"],
              dependencies=[Depends(require_key)])
-    def metrics(request: Request):
+    def metrics(request: Request, format: str = "json"):
+        if format == "prometheus":
+            return Response(generate_latest(request.app.state.telemetry.registry), media_type=CONTENT_TYPE_LATEST)
         return request.app.state.metrics.report()
 
     @app.post(
@@ -175,6 +188,7 @@ def create_app(settings: Settings | None = None, runtime_factory=ModelRuntime) -
     def predict(request: Request, question: Question, service: ModelRuntime = Depends(runtime)):
         result = service.predict(question)
         request.app.state.metrics.record_prediction(result)
+        request.app.state.telemetry.record_prediction(result)
         return result
 
     return app

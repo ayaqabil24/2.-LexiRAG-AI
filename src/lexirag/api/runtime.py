@@ -148,12 +148,25 @@ class ModelRuntime:
                 raise Unavailable("pipeline") from exc
             self._model, self._info = model, info
         info = self._info
+        self._check_digests(info, digests)
+        return self._model, info
+
+    @staticmethod
+    def _check_digests(info, digests):
         if (digests.get(info.embedding_model) != info.embedding_digest
                 or digests.get(info.generator) != info.generator_digest):
             raise Unavailable("ollama")
-        return self._model, info
 
     def info(self) -> ModelInfo:
+        # Le descripteur est publié en une affectation après chargement. Les
+        # sondes d'un modèle déjà chargé peuvent vérifier ses dépendances
+        # pendant une génération, sans prendre le verrou d'inférence.
+        cached = self._info
+        if cached is not None and self._resolve() == cached.version:
+            self._check_index()
+            digests = self._ollama_models()
+            self._check_digests(cached, digests)
+            return cached
         with self._lock:
             _, info = self._load()
             return info

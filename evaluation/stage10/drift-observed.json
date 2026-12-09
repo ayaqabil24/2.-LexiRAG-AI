@@ -1,0 +1,53 @@
+{
+  "origin": "observed",
+  "reference": {
+    "count": 30,
+    "ar_share": 0.5,
+    "refusal_rate": 0.2,
+    "p95_seconds": 40.466176500000074,
+    "similarity": {
+      "fr": {
+        "count": 14,
+        "mean": 0.628859111240932
+      },
+      "ar": {
+        "count": 14,
+        "mean": 0.5992161546434674
+      }
+    },
+    "recall_at_1_annotated": 1,
+    "annotated_count": 24
+  },
+  "current": {
+    "count": 6,
+    "ar_share": 0.3333333333333333,
+    "refusal_rate": 0.3333333333333333,
+    "p95_seconds": 54.08302577500035,
+    "similarity": {
+      "fr": {
+        "count": 4,
+        "mean": 0.4791823923587799
+      },
+      "ar": {
+        "count": 2,
+        "mean": 0.7085041403770447
+      }
+    },
+    "recall_at_1_annotated": null,
+    "annotated_count": 0
+  },
+  "signals": {
+    "latency": null,
+    "refusal": null,
+    "language_mix": null,
+    "similarity_fr": null,
+    "similarity_ar": null,
+    "relevance_annotated": null
+  },
+  "corpus": {
+    "manifest_sha256": "226ea83007704847cbb4761ab4d793d885d6ca772bd16f5d6813f14bc0a337ad",
+    "reviewed_on": null,
+    "last_review_age_days": null,
+    "review_due": true
+  }
+}

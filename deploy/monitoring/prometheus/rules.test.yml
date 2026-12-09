@@ -1,0 +1,41 @@
+rule_files:
+  - rules.yml
+evaluation_interval: 10s
+tests:
+  - name: "Séries synthétiques : refus, dérive de similarité et panne Ollama"
+    interval: 10s
+    input_series:
+      - series: 'up{job="lexirag-api"}'
+        values: '1+0x90'
+      - series: 'probe_success{job="lexirag-probes",service="ollama"}'
+        values: '1+0x6 0+0x12 1+0x70'
+      - series: 'lexirag_predictions_total{language="ar",outcome="refused"}'
+        values: '0+1x90'
+      - series: 'lexirag_predictions_total{language="fr",outcome="answered"}'
+        values: '0+0.25x90'
+      - series: 'lexirag_similarity_shifted_count{language="ar"}'
+        values: '0+1x90'
+      - series: 'lexirag_similarity_shifted_sum{language="ar"}'
+        values: '0+1.31x90'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: LexiRAGOllamaDown
+        exp_alerts:
+          - exp_labels: {job: lexirag-probes, service: ollama, severity: critical}
+            exp_annotations:
+              summary: "Le service Ollama ne répond plus à la sonde."
+      - eval_time: 4m
+        alertname: LexiRAGOllamaDown
+        exp_alerts: []
+      - eval_time: 12m
+        alertname: LexiRAGHighRefusal
+        exp_alerts:
+          - exp_labels: {severity: warning}
+            exp_annotations:
+              summary: "La part de refus dépasse 35 %."
+      - eval_time: 12m
+        alertname: LexiRAGLowSimilarity
+        exp_alerts:
+          - exp_labels: {language: ar, severity: warning}
+            exp_annotations:
+              summary: "Le score moyen diminue dans une langue. Examiner la composition du trafic."

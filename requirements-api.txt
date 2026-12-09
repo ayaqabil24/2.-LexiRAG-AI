@@ -10,3 +10,4 @@ ollama
 langchain-ollama
 chromadb
 pypdf
+prometheus-client==0.22.1

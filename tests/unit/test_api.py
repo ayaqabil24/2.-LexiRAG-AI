@@ -119,3 +119,16 @@ def test_model_runtime_refreshes_champion_without_serving_stale_model(monkeypatc
     monkeypatch.setattr(engine, "_resolve", unavailable)
     with pytest.raises(Unavailable, match="mlflow"):
         engine.info()
+
+
+def test_prometheus_exposition_is_authenticated_and_does_not_expose_text(client):
+    private_question = "MonitoringPrivateMarker"
+    assert client.get("/metrics?format=prometheus").status_code == 401
+    response = client.post("/predict", json={"question": private_question}, headers=HEADERS)
+    assert response.status_code == 200
+    exposition = client.get("/metrics?format=prometheus", headers=HEADERS)
+    assert exposition.headers["Content-Type"].startswith("text/plain")
+    assert 'lexirag_predictions_total{language="fr",outcome="refused"} 1.0' in exposition.text
+    assert 'lexirag_similarity_shifted_count{language="fr"} 1.0' in exposition.text
+    assert 'lexirag_prediction_seconds_count{language="fr",outcome="refused"} 1.0' in exposition.text
+    assert all(value not in exposition.text for value in (private_question, KEY, response.json()["answer"]))

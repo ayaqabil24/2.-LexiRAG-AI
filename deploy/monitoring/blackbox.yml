@@ -1,0 +1,8 @@
+modules:
+  http:
+    prober: http
+    timeout: 8s
+    http:
+      method: GET
+      headers:
+        Host: localhost

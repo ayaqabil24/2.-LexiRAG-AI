@@ -1,0 +1,53 @@
+{
+  "origin": "synthetic",
+  "reference": {
+    "count": 30,
+    "ar_share": 0.5,
+    "refusal_rate": 0.2,
+    "p95_seconds": 40.466176500000074,
+    "similarity": {
+      "fr": {
+        "count": 14,
+        "mean": 0.628859111240932
+      },
+      "ar": {
+        "count": 14,
+        "mean": 0.5992161546434674
+      }
+    },
+    "recall_at_1_annotated": 1,
+    "annotated_count": 24
+  },
+  "current": {
+    "count": 25,
+    "ar_share": 1.0,
+    "refusal_rate": 1.0,
+    "p95_seconds": 120,
+    "similarity": {
+      "fr": {
+        "count": 0,
+        "mean": null
+      },
+      "ar": {
+        "count": 25,
+        "mean": 0.31
+      }
+    },
+    "recall_at_1_annotated": null,
+    "annotated_count": 0
+  },
+  "signals": {
+    "latency": true,
+    "refusal": true,
+    "language_mix": true,
+    "similarity_fr": null,
+    "similarity_ar": true,
+    "relevance_annotated": null
+  },
+  "corpus": {
+    "manifest_sha256": "226ea83007704847cbb4761ab4d793d885d6ca772bd16f5d6813f14bc0a337ad",
+    "reviewed_on": null,
+    "last_review_age_days": null,
+    "review_due": true
+  }
+}

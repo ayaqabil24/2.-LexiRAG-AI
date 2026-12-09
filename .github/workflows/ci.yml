@@ -36,7 +36,8 @@ jobs:
         env:
           LEXIRAG_API_KEY: ci-configuration-placeholder
         run: |
-          docker compose config --quiet
+          docker compose --profile monitoring config --quiet
+          docker run --rm --network none -v "$PWD/deploy/monitoring/prometheus:/rules:ro" -w /rules --entrypoint /bin/promtool prom/prometheus:v3.5.0 test rules rules.test.yml
           docker compose build api
           docker image inspect lexirag-api:local --format '{{.Id}} {{.Size}}'
 
