@@ -23,6 +23,7 @@ RUN groupadd --gid 10001 lexirag \
 WORKDIR /app
 COPY --from=dependencies /opt/venv /opt/venv
 COPY src/lexirag/ src/lexirag/
+COPY apps/web/ apps/web/
 COPY deploy/docker/seed_state.py deploy/docker/seed_state.py
 USER 10001:10001
 EXPOSE 8000

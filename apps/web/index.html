@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LexiRAG AI · Assistant juridique marocain</title>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/chat.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/" aria-label="LexiRAG AI"><span aria-hidden="true">⚖</span> LexiRAG <b>AI</b></a><div class="controls"><span id="service" role="status">Connexion…</span><button id="locale" type="button" lang="ar">العربية</button></div></header>
+<main>
+<section class="intro"><p class="eyebrow" data-copy="scope">Droit marocain</p><h1 data-copy="title">Le droit, avec ses sources.</h1><p data-copy="intro">Interrogez le corpus réglementaire marocain en français ou en arabe et vérifiez les articles cités.</p></section>
+<section class="desk" aria-labelledby="chat-title">
+<div class="desk-head"><h2 id="chat-title" data-copy="chat">Assistant juridique</h2><button id="clear" type="button" data-copy="clear">Effacer l’historique</button></div>
+<p class="notice" data-copy="notice">Assistance documentaire. LexiRAG AI ne remplace pas un professionnel du droit.</p>
+<div id="examples"></div>
+<div id="history" aria-live="polite"></div>
+<p id="feedback" role="status"></p>
+<form id="form"><label for="question" data-copy="label">Votre question</label><div class="input-row"><textarea id="question" rows="2" maxlength="1000" required dir="auto"></textarea><button class="send" id="send" data-copy="send">Envoyer</button></div></form>
+</section>
+</main>
+</body>
+</html>

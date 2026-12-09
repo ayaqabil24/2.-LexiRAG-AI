@@ -256,6 +256,34 @@ L’étape 7 a relevé deux erreurs en arabe pour des sources françaises du Cod
 
 [Rapport de validation Docker](deploy/docker/VALIDATION.md)
 
+## Étape 9 — Interface web et CI
+
+L’interface est accessible sur [http://127.0.0.1:8080/](http://127.0.0.1:8080/). Elle utilise HTML, CSS et JavaScript, avec un relais FastAPI côté serveur. Le navigateur appelle uniquement le service web sur la même origine. Le relais transmet la clé à l’API par le réseau Docker interne au projet. La pile est prévue pour un usage local.
+
+Depuis la racine et avec la même clé dans le terminal ou dans `.env`, construire l’image partagée puis démarrer le service web et ses dépendances.
+
+```powershell
+docker compose config --quiet
+docker compose build api
+docker compose up -d --wait --wait-timeout 260 web
+```
+
+Le service réutilise les volumes de l’étape 8 et conserve la politique de réponses fondées sur des sources dans la langue demandée. Le sélecteur de langue active le mode RTL pour l’arabe. Les références affichent les pages officielles, les extraits et les scores. Le navigateur conserve jusqu’à 30 échanges sur cet appareil. Le bouton d’effacement retire cet historique. Sur un appareil partagé, effacer l’historique après usage et éviter les données personnelles. En mode hors ligne, une page déjà ouverte permet de lire et d’effacer les échanges enregistrés. La génération nécessite les services locaux.
+
+[Le workflow CI](.github/workflows/ci.yml) exécute les contrôles de syntaxe, les tests unitaires et de contrats HTTP, le scan Git, le contrôle du verrou DVC et le build Compose. Le lancement manuel vérifie aussi que l’image est importable dans un conteneur, sans publication. Sur une machine équipée d’Ollama et du corpus, la validation complète reste locale.
+
+```powershell
+$env:LEXIRAG_RUN_LIVE_API = '1'
+$env:LEXIRAG_API_TEST_PORT = '18000'
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe scripts/check_dvc_lock.py
+.\.venv\Scripts\python.exe -m dvc status --json
+.\.venv\Scripts\python.exe -m dvc repro --dry
+```
+
+[Rapport de validation et captures](evaluation/stage9/REPORT.md)
+
+
 ## Roadmap
 
 1. **Socle** — structurer le dépôt, initialiser Git et Python, préparer les dépendances.
@@ -265,4 +293,4 @@ L’étape 7 a relevé deux erreurs en arabe pour des sources françaises du Cod
 5. **Application et observabilité** — développer FastAPI et Streamlit, puis suivre la qualité avec Evidently AI.
 6. **Livraison** — tester avec Pytest, déployer avec Docker et préparer le rapport et la présentation.
 
-Étape actuelle — conteneurisation et validation Docker.
+Étape actuelle — interface web et automatisation CI.

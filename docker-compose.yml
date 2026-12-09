@@ -128,6 +128,27 @@ services:
       retries: 5
     restart: unless-stopped
 
+  web:
+    <<: *python-image
+    pull_policy: never
+    command: ["python", "-m", "uvicorn", "apps.web.server:app", "--host", "0.0.0.0", "--port", "8080", "--no-access-log"]
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      LEXIRAG_API_URL: http://api:8000
+      LEXIRAG_API_KEY: "${LEXIRAG_API_KEY:?Définir LEXIRAG_API_KEY}"
+    ports:
+      - "127.0.0.1:${LEXIRAG_WEB_PORT:-8080}:8080"
+    networks: [front]
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; assert urlopen('http://127.0.0.1:8080/healthz',timeout=4).status==200"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 5
+    restart: unless-stopped
+
 networks:
   front:
   backend:

@@ -1,0 +1,45 @@
+{
+  "date_local": "2026-12-09",
+  "pytest_passed": 47,
+  "pytest_seconds": 109.17,
+  "compose_web": "http://127.0.0.1:8080/",
+  "model_version": "2",
+  "browsers": [
+    {
+      "status": "answered",
+      "api_seconds_displayed": 45.14,
+      "reference": "Code de commerce, art. 1, p. 5",
+      "similarity_displayed": 0.621,
+      "language": "fr"
+    },
+    {
+      "status": "answered",
+      "api_seconds_displayed": 39.1,
+      "reference": "Loi 09-08, art. 1, p. 2-3",
+      "similarity_displayed": 0.709,
+      "language": "ar"
+    },
+    {
+      "status": "refused",
+      "reason": "below_threshold",
+      "similarity_displayed": 0.337,
+      "language": "fr",
+      "api_seconds_displayed": 4.59
+    }
+  ],
+  "http_ms": {
+    "/": 6.708,
+    "/assets/style.css": 5.397,
+    "/assets/chat.js": 4.021,
+    "/chat/status": 41.935
+  },
+  "api_outage": {
+    "predict_http": 503,
+    "restored_http": 200,
+    "status_http": 503,
+    "home_http": 200
+  },
+  "other_containers_checked": 12,
+  "other_containers_changed": 0,
+  "github_workflow_executed_remotely": false
+}

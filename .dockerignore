@@ -6,8 +6,17 @@
 !src/
 !src/lexirag/
 !src/lexirag/**
+!apps/
+!apps/web/
+!apps/web/**
 !deploy/
+!apps/
+!apps/web/
+!apps/web/**
 !deploy/docker/
+!apps/
+!apps/web/
+!apps/web/**
 !deploy/docker/seed_state.py
 
 **/__pycache__/
