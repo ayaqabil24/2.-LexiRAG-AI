@@ -1,11 +1,12 @@
 import json
 from types import SimpleNamespace
+from dataclasses import replace
 
 import pytest
 
 from lexirag.rag.chatbot import Chatbot, evidence_units, language_of, validated_response
 from lexirag.rag.chunking import MAX_CHARS, Passage, SourcePage, read_passages
-from lexirag.rag.retriever import Hit, SearchResult, filter_hits, requested_article
+from lexirag.rag.retriever import Hit, SearchResult, filter_hits, requested_article, requested_law
 
 
 def row(page, text, status="text", filename="law.pdf"):
@@ -127,3 +128,28 @@ def test_generation_uses_verified_original_in_requested_language():
     result = Chatbot(retriever, model).ask("Qui doit signer le contrat ?")
     assert result.status == "answered"
     assert result.answer == result.citations[0].quote == hit.passage.text
+
+
+def test_requested_law_uses_the_actual_index_titles():
+    laws = {
+        ("15-95", "Code de commerce"),
+        ("09-08", "Protection des personnes physiques"),
+        ("1-11-91", "Constitution marocaine de 2011"),
+    }
+    assert requested_law("Voit-on ce cas dans le Code de commerce marocain ?", laws) == "15-95"
+    assert requested_law("كيف تعرّف المادة الأولى من القانون المغربي 09-08 المعطيات؟", laws) == "09-08"
+    assert requested_law("Comparer le Code de commerce à la Constitution", laws) is None
+
+
+def test_source_note_preserves_adala_quote_and_links_to_bulletin():
+    hit = sample_hit()
+    passage = replace(hit.passage, law="Dahir du 12 août 1913 (sans numéro)",
+                      text="Une cause liste de s'obliger.")
+    retriever = SimpleNamespace(search=lambda _: SearchResult((Hit(passage, 0.74),), 0.74))
+    model = SimpleNamespace(invoke=lambda _: SimpleNamespace(
+        content='{"answer":"","evidence":[1]}'
+    ))
+    result = Chatbot(retriever, model).ask("Que prévoit le texte ?")
+    assert "cause liste" in result.citations[0].quote
+    assert "cause licite" in result.notes[0].text
+    assert "BO_6950_Fr.pdf#page=89" in result.notes[0].url

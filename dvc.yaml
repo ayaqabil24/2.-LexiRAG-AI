@@ -22,3 +22,15 @@ stages:
     outs:
       - data/processed/pages.jsonl
       - data/processed/quality_report.json
+
+  index_articles:
+    cmd: python scripts/lexirag.py index --embedding-digest 7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab
+    deps:
+      - data/processed/pages.jsonl
+      - requirements.txt
+      - scripts/lexirag.py
+      - src/lexirag/ingestion/prepare_corpus.py
+      - src/lexirag/rag/chunking.py
+      - src/lexirag/vector_store/chroma_index.py
+    outs:
+      - artifacts/chroma/lexirag

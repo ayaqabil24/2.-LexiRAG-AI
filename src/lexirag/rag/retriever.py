@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from pathlib import Path
 import re
+import unicodedata
 
 from ollama import Client
 
@@ -20,6 +21,32 @@ REQUESTED_ARTICLE = re.compile(
 def requested_article(question):
     numbers = {article_number(match.group()) for match in REQUESTED_ARTICLE.finditer(question)}
     return next(iter(numbers)) if len(numbers) == 1 else None
+
+
+LAW_NUMBER = re.compile(
+    r"(?:\bloi(?:\s+marocaine)?(?:\s*n[°o]\s*)?|القانون(?:\s+المغربي)?(?:\s+رقم)?)"
+    r"\s+(\d{2}\s*[-–.]\s*\d{2})(?!\d)", re.I
+)
+
+
+def field_text(value):
+    value = unicodedata.normalize("NFKD", value.casefold())
+    value = "".join(char for char in value if not unicodedata.combining(char))
+    return " ".join(re.sub(r"\bmarocain(?:e|es|s)?\b", "", value).split())
+
+
+def requested_law(question, laws):
+    query = field_text(question)
+    supplied_numbers = {re.sub(r"\s+", "", part).replace("–", "-").replace(".", "-")
+                        for part in LAW_NUMBER.findall(question)}
+    selected = set()
+    for law, title in laws:
+        label = field_text(title).removeprefix("dahir formant ")
+        if label.startswith("constitution "):
+            label = "constitution"
+        if law in supplied_numbers or re.search(rf"(?<!\w){re.escape(label)}(?!\w)", query):
+            selected.add(law)
+    return next(iter(selected)) if len(selected) == 1 else None
 
 
 @dataclass(frozen=True)
@@ -58,17 +85,20 @@ class Retriever:
         self.threshold = threshold
         self.top_k = top_k
         self.collection, self.manifest = open_index(index)
+        self.laws = {(meta["law"], meta["title"]) for meta in self.collection.get(include=["metadatas"])["metadatas"]}
         self.client = Client(host=base_url, timeout=120)
         if model_digest(self.client) != self.manifest["embedding_digest"]:
             raise ValueError("BGE-M3 ne correspond pas au modèle utilisé pour l'index.")
 
     def search(self, question: str) -> SearchResult:
         vector = embed(self.client, [question], keep_alive=0)[0]
-        article = requested_article(question)
+        refs = {"article": requested_article(question), "law": requested_law(question, self.laws)}
+        filters = [{field: value} for field, value in refs.items() if value is not None]
+        where = {"$and": filters} if len(filters) > 1 else next(iter(filters), None)
         raw = self.collection.query(
             query_embeddings=[vector],
             n_results=min(self.top_k, self.manifest["passages"]),
             include=["documents", "metadatas", "distances"],
-            where={"article": article} if article is not None else None,
+            where=where,
         )
         return filter_hits(raw, self.threshold, self.top_k)

@@ -32,7 +32,8 @@ def main():
             and citation.article == case.get("expected_article")
             for citation in result.citations
         )
-        terms_match = all(term.casefold() in result.answer.casefold()
+        verified_text = " ".join([result.answer, *(note.text for note in result.notes)])
+        terms_match = all(term.casefold() in verified_text.casefold()
                           for term in case.get("expected_answer_terms", []))
         passed = result.status == case["expected_status"] and (
             result.status == "refused" or (links_match and terms_match)

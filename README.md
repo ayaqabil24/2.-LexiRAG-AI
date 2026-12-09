@@ -51,13 +51,13 @@ Les téléchargements nécessitent un accès HTTPS à `pypi.org` et `files.pytho
 Lancer Ollama dans un terminal. Pour réutiliser le binaire portable et son dossier de modèles, renseigner leurs chemins dans les variables de session suivantes :
 
 ```powershell
-$env:OLLAMA_EXE = 'C:\chemin\vers\runtime\ollama.exe'
-$env:OLLAMA_MODELS = 'C:\chemin\vers\models'
+$env:OLLAMA_EXE = '.\work\ollama\runtime\ollama.exe'
+$env:OLLAMA_MODELS = '.\work\ollama\models'
 $env:OLLAMA_HOST = '127.0.0.1:11434'
 & $env:OLLAMA_EXE serve
 ```
 
-Dans un second terminal, définir également `OLLAMA_EXE` pour le script si Ollama n’est pas dans le PATH. Le serveur portable a listé `qwen3:1.7b` et `embeddinggemma:300m` et `bge-m3:latest`. Si `bge-m3` manque, le télécharger avec `& $env:OLLAMA_EXE pull bge-m3`, puis relancer le contrôle.
+Dans un second terminal, définir également `OLLAMA_EXE` pour le script si Ollama n’est pas dans le PATH. Le serveur portable a listé `qwen3:1.7b`, `embeddinggemma:300m` et `bge-m3:latest`. Si `bge-m3` manque, le télécharger avec `& $env:OLLAMA_EXE pull bge-m3`, puis relancer le contrôle.
 
 ### Docker Desktop
 
@@ -107,6 +107,43 @@ $result.embeddings[0].Count
 Le test local a produit deux vecteurs distincts de 1 024 dimensions.
 
 
+## Chatbot RAG local
+
+Le pipeline lit `data/processed/pages.jsonl`. Il découpe le texte aux intitulés d’articles, conserve les pages PDF d’origine pour chaque passage et ajoute un recouvrement aux fenêtres des articles longs. Les doublons exacts, après normalisation des espaces et de la casse, sont éliminés à loi, langue et numéro d’article identiques. Une rupture de pagination ou une page exclue réinitialise l’attribution de l’article. Les préambules et le texte sans numéro d’article attribuable ne sont pas indexés.
+
+Les pages classées `ocr_candidate`, `encoding_review` ou `no_text` sont exclues. Cela limite notamment la couverture du décret 2-09-165 et de l’édition arabe du Code des droits réels. La Constitution est consultable via la version Adala. Les citations indiquent le numéro physique de page dans le PDF, qui peut différer de la pagination imprimée.
+
+### Construire l’index
+
+Avec les variables DVC et le venv de la section Corpus, garder Ollama ouvert et vérifier la présence de `bge-m3:latest` et `qwen3:1.7b`. La reconstruction vérifie l’empreinte du modèle d’embedding inscrite dans `dvc.yaml`.
+
+```powershell
+dvc repro index_articles
+dvc status
+```
+
+L’index persistant se trouve dans `artifacts/chroma/lexirag/`. La première indexation sur CPU prend du temps. Le cache d’embeddings `work/rag/bge-m3.sqlite` réutilise les vecteurs des passages inchangés après interruption ou reconstruction. Le cache et l’index restent hors Git.
+
+La copie Windows regroupe Python et le serveur Ollama portable sous `work/`. Depuis la racine du dossier, résoudre l’emplacement des modèles avec `Resolve-Path .\work\ollama\models` lorsque le serveur est lancé depuis un autre répertoire. La page 4 de la consolidation Adala du Code des obligations et des contrats imprime « cause liste ». Lorsque cet extrait est cité, le chatbot conserve ce libellé et signale la citation « cause licite » du Bulletin officiel n° 6950, avec son lien.
+
+### Poser une question
+
+```powershell
+python scripts/lexirag.py ask "Que garantit l’article 24 de la Constitution du Maroc concernant la vie privée ?"
+python scripts/lexirag.py ask "كيف تعرّف المادة الأولى من القانون المغربي 09-08 المعطيات ذات الطابع الشخصي؟" --language ar
+python scripts/lexirag.py ask "Quel est l’âge minimum pour travailler ?" --threshold 0.48 --top-k 4 --json
+```
+
+`--language auto` sélectionne le français ou l’arabe d’après la question. Le seuil s’applique à la similarité cosinus entre la question et le passage. Lorsqu’une loi ou un article unique est reconnu dans la question, la recherche applique le filtre correspondant. Une question comparative conserve la recherche sur les références multiples. Sous le seuil, le chatbot répond par un refus sans appeler Qwen3. Un filtre refuse aussi les demandes qui désignent explicitement une juridiction étrangère reconnue. Si des passages sont retenus, Qwen3 sélectionne les identifiants des extraits pertinents. Le programme valide ces identifiants, restitue les extraits d’origine dans la langue demandée lorsqu’ils sont disponibles et génère une traduction lorsque les preuves sont dans l’autre langue. Les références sont ajoutées depuis l’index. Il reste nécessaire de vérifier la pertinence des extraits et, le cas échéant, la fidélité de leur traduction.
+
+```powershell
+python -m pytest -q
+python scripts/evaluate_rag.py
+```
+
+Le jeu `evaluation/rag_smoke_questions.json` contient cinq questions juridiques et trois questions hors corpus. Le relevé JSON consigne les citations, le meilleur score et les temps de recherche, de génération et de réponse. Le temps de réponse inclut l’embedding de la question et la génération éventuelle. Il exclut l’ouverture initiale de l’index.
+
+
 ## Roadmap
 
 1. **Socle** — structurer le dépôt, initialiser Git et Python, préparer les dépendances.
@@ -116,4 +153,4 @@ Le test local a produit deux vecteurs distincts de 1 024 dimensions.
 5. **Application et observabilité** — développer FastAPI et Streamlit, puis suivre la qualité avec Evidently AI.
 6. **Livraison** — tester avec Pytest, déployer avec Docker et préparer le rapport et la présentation.
 
-Étape actuelle — collecte, préparation et versionnement du corpus.
+Étape actuelle — chatbot RAG local et validation sur huit questions.
