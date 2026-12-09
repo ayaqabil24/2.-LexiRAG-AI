@@ -42,7 +42,7 @@ async def relay(path, payload=None):
     if not key:
         return JSONResponse({"code": "unavailable"}, status_code=503)
     base_url = os.getenv("LEXIRAG_API_URL", "http://127.0.0.1:8000")
-    timeout = httpx.Timeout(210 if payload is not None else 5, connect=5)
+    timeout = httpx.Timeout(210 if payload is not None else 40, connect=5)
     try:
         async with httpx.AsyncClient(base_url=base_url, timeout=timeout, trust_env=False) as client:
             response = await client.request(

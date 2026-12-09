@@ -33,6 +33,7 @@ let language = "fr";
 let service = "checking";
 let feedback = "";
 let busy = false;
+let checking = false;
 let history = [];
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
@@ -118,12 +119,16 @@ function localize() {
 }
 
 async function refreshStatus() {
-  if (!navigator.onLine) service = "offline";
+  if (checking && navigator.onLine) return;
+  if (!navigator.onLine) service = 'offline';
   else {
     try {
-      const response = await fetch("/chat/status", { signal: AbortSignal.timeout(6500) });
+      checking = true;
+      const response = await fetch("/chat/status", { signal: AbortSignal.timeout(45000) });
       service = response.ok ? "ready" : "down";
     } catch { service = navigator.onLine ? "down" : "offline"; }
+    finally { checking = false; }
+    if (!navigator.onLine) service = "offline";
   }
   displayStatus();
 }
@@ -153,7 +158,8 @@ $("form").addEventListener("submit", async (event) => {
     renderHistory();
   } catch (error) {
     feedback = error.name === "TimeoutError" ? "timeout" : "error";
-    if (!navigator.onLine) service = "offline";
+    if (checking && navigator.onLine) return;
+  if (!navigator.onLine) service = 'offline';
   } finally {
     busy = false;
     displayStatus();

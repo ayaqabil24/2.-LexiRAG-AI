@@ -33,3 +33,5 @@ Lors d’un arrêt ciblé de FastAPI, l’accueil a continué de répondre HTTP 
 Les identifiants, noms et états des **12 conteneurs des autres projets** étaient identiques avant et après. Le relevé HTTP depuis Windows, après rétablissement, a mesuré 6,71 ms pour l’accueil, 5,40 ms pour la feuille de style, 4,02 ms pour le JavaScript et 41,94 ms pour le statut. Il s’agit de relevés ponctuels sur la boucle locale.
 
 [Capture de l’interruption](api-interruption.jpg) · [Mesures et résultats JSON](results.json)
+
+Un appel de disponibilité a ensuite attendu près de 30 s pendant une prédiction. Le relais et le navigateur disposent désormais de délais de 40 s et 45 s pour ce contrôle. Le navigateur évite les sondes simultanées. Après reconstruction du seul service web, trois nouvelles sondes ont répondu HTTP 200 en 118,11 ms, 49,13 ms et 71,25 ms. Les trois tests ciblés du relais sont repassés.
