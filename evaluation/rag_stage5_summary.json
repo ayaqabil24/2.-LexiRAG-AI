@@ -1,0 +1,628 @@
+{
+  "search_run": "6a1e8c13ef4c401288fbb9baf8c9226b",
+  "lineage": {
+    "dataset_sha256": "c341fa2a2a0ca23809a1ccfd9cff1c812978e54d3c396464ca169d37a771a742",
+    "corpus_sha256": "4ea6c1db90fcb38ed7a8c3cd79ecafc42265286e509116627b70e8aef01ce2b0",
+    "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "generator": "qwen3:1.7b",
+    "generator_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7"
+  },
+  "trials": [
+    {
+      "config": [
+        0.4,
+        1
+      ],
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "refusal_rate": 0.75,
+      "mean_context_passages": 0.85,
+      "run_id": "80c24fd36f3e481788a32dcbcda51a3e"
+    },
+    {
+      "config": [
+        0.4,
+        2
+      ],
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "refusal_rate": 0.75,
+      "mean_context_passages": 1.3,
+      "run_id": "0d9c0085355d4059bdd8dca61249f563"
+    },
+    {
+      "config": [
+        0.4,
+        4
+      ],
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "refusal_rate": 0.75,
+      "mean_context_passages": 1.8,
+      "run_id": "52b7e8805c514a3aa38aa99f87a72b53"
+    },
+    {
+      "config": [
+        0.4,
+        8
+      ],
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "refusal_rate": 0.75,
+      "mean_context_passages": 2.4,
+      "run_id": "b78ff3b034c240b0b7f35f55b02b4238"
+    },
+    {
+      "config": [
+        0.48,
+        1
+      ],
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 0.8,
+      "run_id": "5b58206d941b4737bcdaa89a41cd4790"
+    },
+    {
+      "config": [
+        0.48,
+        2
+      ],
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 1.15,
+      "run_id": "c8590cbd03554df8b764e6bd49ccc12e"
+    },
+    {
+      "config": [
+        0.48,
+        4
+      ],
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 1.5,
+      "run_id": "b6c2706d23434aeaa389ba8b85a96259"
+    },
+    {
+      "config": [
+        0.48,
+        8
+      ],
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 1.7,
+      "run_id": "6b667911473f462f829cdd27608645bc"
+    },
+    {
+      "config": [
+        0.55,
+        1
+      ],
+      "recall_at_k": 0.9375,
+      "mrr_at_k": 0.9375,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 0.75,
+      "run_id": "7e5cff7dd04244a0a71e79af5a9f2df9"
+    },
+    {
+      "config": [
+        0.55,
+        2
+      ],
+      "recall_at_k": 0.9375,
+      "mrr_at_k": 0.9375,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 1.0,
+      "run_id": "9024cc10254b4d3f9ebf050fde7ebae4"
+    },
+    {
+      "config": [
+        0.55,
+        4
+      ],
+      "recall_at_k": 0.9375,
+      "mrr_at_k": 0.9375,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 1.2,
+      "run_id": "0771537e264142b2a973ef898f1beb1a"
+    },
+    {
+      "config": [
+        0.55,
+        8
+      ],
+      "recall_at_k": 0.9375,
+      "mrr_at_k": 0.9375,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 1.2,
+      "run_id": "1c3490b8dd0b4a59ae6f94b90e023500"
+    },
+    {
+      "config": [
+        0.62,
+        1
+      ],
+      "recall_at_k": 0.75,
+      "mrr_at_k": 0.75,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 0.6,
+      "run_id": "fa34627bcc6e4c2f84035faeded1f8fd"
+    },
+    {
+      "config": [
+        0.62,
+        2
+      ],
+      "recall_at_k": 0.75,
+      "mrr_at_k": 0.75,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 0.7,
+      "run_id": "d579894e9d4643ec89c6f282a552ce61"
+    },
+    {
+      "config": [
+        0.62,
+        4
+      ],
+      "recall_at_k": 0.75,
+      "mrr_at_k": 0.75,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 0.8,
+      "run_id": "25bf9436a4fe4140b1f7a04e8d260364"
+    },
+    {
+      "config": [
+        0.62,
+        8
+      ],
+      "recall_at_k": 0.75,
+      "mrr_at_k": 0.75,
+      "refusal_rate": 1.0,
+      "mean_context_passages": 0.8,
+      "run_id": "6c9caa423a00408e98481480762c0482"
+    }
+  ],
+  "selected": {
+    "config": [
+      0.48,
+      1
+    ],
+    "recall_at_k": 1.0,
+    "mrr_at_k": 1.0,
+    "refusal_rate": 1.0,
+    "mean_context_passages": 0.8,
+    "run_id": "5b58206d941b4737bcdaa89a41cd4790"
+  },
+  "pool_seconds": 35.0902159000002,
+  "baseline": {
+    "run_id": "884a7f26a301424283383b82f12c7a1b",
+    "config": [
+      0.48,
+      4
+    ],
+    "metrics": {
+      "accuracy": 0.9333333333333333,
+      "median_seconds": 13.384493350000184,
+      "test_accuracy": 1.0,
+      "test_median_seconds": 11.905226649999804,
+      "dev_accuracy": 0.9,
+      "dev_median_seconds": 14.869039799999882
+    },
+    "cases": [
+      {
+        "id": "Q01",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 27.69610220000004
+      },
+      {
+        "id": "Q02",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 10.47338549999995
+      },
+      {
+        "id": "Q03",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 29.783611299999848
+      },
+      {
+        "id": "Q04",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 13.295897700000296
+      },
+      {
+        "id": "Q05",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 14.689312200000131
+      },
+      {
+        "id": "Q06",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 12.000778699999955
+      },
+      {
+        "id": "Q07",
+        "split": "dev",
+        "status": "refused",
+        "reason": "evidence_not_verified",
+        "passed": false,
+        "total_seconds": 30.892337899999802
+      },
+      {
+        "id": "Q08",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 15.228614799999832
+      },
+      {
+        "id": "Q09",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 17.711267800000314
+      },
+      {
+        "id": "Q10",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 14.509464799999932
+      },
+      {
+        "id": "Q11",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 10.731264900000042
+      },
+      {
+        "id": "Q12",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 10.57232219999969
+      },
+      {
+        "id": "Q13",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 15.53171969999994
+      },
+      {
+        "id": "Q14",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 10.920387199999823
+      },
+      {
+        "id": "Q15",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 10.378481599999759
+      },
+      {
+        "id": "Q16",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 11.7080847000002
+      },
+      {
+        "id": "Q17",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 12.890066099999785
+      },
+      {
+        "id": "Q18",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 28.896219400000064
+      },
+      {
+        "id": "Q19",
+        "split": "dev",
+        "status": "refused",
+        "reason": "evidence_not_verified",
+        "passed": false,
+        "total_seconds": 36.26809299999968
+      },
+      {
+        "id": "Q20",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 33.364179499999864
+      },
+      {
+        "id": "Q21",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 33.62711279999985
+      },
+      {
+        "id": "Q22",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 35.89764009999999
+      },
+      {
+        "id": "Q23",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 13.473089000000073
+      },
+      {
+        "id": "Q24",
+        "split": "dev",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 27.14088320000019
+      },
+      {
+        "id": "Q25",
+        "split": "dev",
+        "status": "refused",
+        "reason": "below_threshold",
+        "passed": true,
+        "total_seconds": 2.667567799999688
+      },
+      {
+        "id": "Q26",
+        "split": "test",
+        "status": "refused",
+        "reason": "below_threshold",
+        "passed": true,
+        "total_seconds": 3.2663369000001694
+      },
+      {
+        "id": "Q27",
+        "split": "dev",
+        "status": "refused",
+        "reason": "outside_jurisdiction",
+        "passed": true,
+        "total_seconds": 2.0899999981338624e-05
+      },
+      {
+        "id": "Q28",
+        "split": "dev",
+        "status": "refused",
+        "reason": "below_threshold",
+        "passed": true,
+        "total_seconds": 3.3107615999997506
+      },
+      {
+        "id": "Q29",
+        "split": "test",
+        "status": "refused",
+        "reason": "outside_jurisdiction",
+        "passed": true,
+        "total_seconds": 1.7999999727180693e-05
+      },
+      {
+        "id": "Q30",
+        "split": "dev",
+        "status": "refused",
+        "reason": "below_threshold",
+        "passed": true,
+        "total_seconds": 2.7134578000000147
+      }
+    ]
+  },
+  "challenger": {
+    "run_id": "7081f3cdb2af4ca2aa6414e3a608ca58",
+    "config": [
+      0.48,
+      1
+    ],
+    "metrics": {
+      "accuracy": 1.0,
+      "median_seconds": 11.670377650000091,
+      "test_accuracy": 1.0,
+      "test_median_seconds": 11.670377650000091
+    },
+    "cases": [
+      {
+        "id": "Q02",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 13.82531569999992
+      },
+      {
+        "id": "Q05",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 21.38728829999991
+      },
+      {
+        "id": "Q09",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 25.92970439999999
+      },
+      {
+        "id": "Q11",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 11.387325900000178
+      },
+      {
+        "id": "Q14",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 9.185958200000186
+      },
+      {
+        "id": "Q17",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 11.953429400000005
+      },
+      {
+        "id": "Q21",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 18.907949200000076
+      },
+      {
+        "id": "Q23",
+        "split": "test",
+        "status": "answered",
+        "reason": null,
+        "passed": true,
+        "total_seconds": 9.297090300000036
+      },
+      {
+        "id": "Q26",
+        "split": "test",
+        "status": "refused",
+        "reason": "below_threshold",
+        "passed": true,
+        "total_seconds": 2.0170874000000367
+      },
+      {
+        "id": "Q29",
+        "split": "test",
+        "status": "refused",
+        "reason": "outside_jurisdiction",
+        "passed": true,
+        "total_seconds": 1.5300000086426735e-05
+      }
+    ]
+  },
+  "registry": {
+    "model": "LexiRAG-AI",
+    "baseline": "1",
+    "challenger": "2",
+    "champion": "2",
+    "champion_rollback": {
+      "rollback": {
+        "before": "2",
+        "after": "1"
+      },
+      "restore": {
+        "before": "1",
+        "after": "2"
+      }
+    },
+    "promoted": true,
+    "rollback": {
+      "before": "2",
+      "after": "1"
+    },
+    "rollback_predictions": {
+      "candidate": "refused",
+      "restored": "refused"
+    },
+    "champion_smoke": {
+      "status": "answered",
+      "reason": null,
+      "language": "fr",
+      "answer": "Article 1 La présente loi régit les actes de commerce et les commerçants.",
+      "citations": [
+        {
+          "source": 1,
+          "title": "Code de commerce",
+          "law": "15-95",
+          "article": "1",
+          "language": "fr",
+          "pages": [
+            {
+              "number": 5,
+              "label": "5",
+              "url": "https://adala.justice.gov.ma/api/uploads/2024/03/01/Code%20de%20commerce_compressed-1709282723074.pdf#page=5"
+            }
+          ],
+          "quote": "Article 1 La présente loi régit les actes de commerce et les commerçants.",
+          "similarity": 0.6621912121772766
+        }
+      ],
+      "notes": [],
+      "retrieved": [
+        {
+          "title": "Code de commerce",
+          "law": "15-95",
+          "article": "1",
+          "similarity": 0.6621912121772766,
+          "pages": [
+            {
+              "number": 5,
+              "label": "5",
+              "url": "https://adala.justice.gov.ma/api/uploads/2024/03/01/Code%20de%20commerce_compressed-1709282723074.pdf#page=5"
+            }
+          ]
+        }
+      ],
+      "best_similarity": 0.6621912121772766,
+      "retrieval_seconds": 1.6639296000003014,
+      "generation_seconds": 7.135737000000063,
+      "total_seconds": 8.799666600000364
+    },
+    "aliases": {
+      "baseline": "1",
+      "challenger": "2",
+      "champion": "2",
+      "previous": "1",
+      "validation": "1"
+    }
+  }
+}

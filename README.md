@@ -146,6 +146,33 @@ Le jeu `evaluation/rag_smoke_questions.json` contient cinq questions juridiques 
 
 La validation sur le Bureau a confirmé 4 255 passages, avec 2 145 embeddings réutilisés et 2 110 calculés. Les huit cas ont passé les contrôles, dont cinq réponses citées et trois refus. La latence totale médiane était de 21,01 s pour les réponses et de 2,04 s pour les refus. La recherche sans référence explicite a classé l’article 143 du Code du travail en première position, avec une similarité cosinus de 0,648. Pytest a exécuté 26 tests avec succès.
 
+## Étape 5 — Expérimentations et registre MLflow
+
+Le protocole local utilise 30 nouvelles questions annotées sur les documents versionnés, en français et en arabe. Les 20 questions de développement servent à la sélection automatique. Les 10 questions réservées servent à comparer le pipeline de référence au candidat sans réutiliser leurs résultats pour choisir les paramètres.
+
+La grille balaie quatre seuils cosinus (`0.40`, `0.48`, `0.55`, `0.62`) et quatre tailles de contexte (`1`, `2`, `4`, `8`). ChromaDB calcule les huit premiers résultats une fois par question de développement. Le filtrage et le préfixe de ces résultats sont mesurés dans 16 runs distincts. Les critères sont le rappel de la référence attendue, le rang réciproque moyen, le taux de refus hors corpus et le nombre de passages transmis. Les deux runs de génération enregistrent citations, termes attendus, refus, résultats par cas et latence réelle. Les synonymes absents du jeu d’annotations peuvent nécessiter une lecture humaine. Les mesures portent sur ce corpus et ces questions.
+
+Depuis la racine, avec le venv et Ollama démarrés :
+
+```powershell
+.\.venv\Scripts\python.exe scripts/experiment_rag.py
+.\.venv\Scripts\python.exe scripts/registry_rag.py publish
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\mlflow.exe ui --backend-store-uri "sqlite:///$($PWD.Path.Replace('\','/'))/work/mlflow/tracking.db" --host 127.0.0.1 --port 5000
+```
+
+Ouvrir `http://127.0.0.1:5000` pour consulter les runs et le registre. La base SQLite et les artefacts restent dans `work/mlflow/`. Les résultats détaillés sont dans `work/mlflow/stage5_results.json` et le journal de promotion dans `work/mlflow/registry_audit.json`.
+
+Le modèle `LexiRAG-AI` du registre contient le code d’inférence et la configuration versionnée. Le chargement vérifie les empreintes du corpus, de BGE-M3 et de Qwen3. L’index DVC et les modèles Ollama restent des dépendances locales. L’alias `champion` désigne la version retenue, `baseline` la configuration de l’étape 4 et `challenger` le candidat. L’alias `validation` sert à vérifier le passage au candidat puis le retour à la référence avant de choisir le champion. Une promotion exige des refus corrects, la conservation de chaque réussite du modèle de référence et une amélioration du résultat ou de la latence médiane sur le jeu de test.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/registry_rag.py rollback
+```
+
+Cette commande échange `champion` et `previous` quand ils désignent deux versions distinctes. Le flux de publication teste le chargement du modèle après le retour arrière.
+
+Le registre local désigne la version 2 comme champion et la version 1 comme version précédente. Le retour de 2 à 1 et le rétablissement de 2 ont été vérifiés. La référence a réussi 28 des 30 questions. Sur les dix questions réservées, les deux configurations ont réussi 10 sur 10. La médiane est passée de 11,91 s à 11,67 s lors de cette exécution. Sur les questions de développement, le nombre moyen de passages transmis est passé de 1,50 à 0,80 avec les mêmes scores de rappel et de rang. Le fichier `evaluation/rag_stage5_summary.json` associe ces mesures aux identifiants MLflow et au journal du registre.
+
 ## Roadmap
 
 1. **Socle** — structurer le dépôt, initialiser Git et Python, préparer les dépendances.
@@ -155,4 +182,4 @@ La validation sur le Bureau a confirmé 4 255 passages, avec 2 145 embedding
 5. **Application et observabilité** — développer FastAPI et Streamlit, puis suivre la qualité avec Evidently AI.
 6. **Livraison** — tester avec Pytest, déployer avec Docker et préparer le rapport et la présentation.
 
-Étape actuelle — chatbot RAG local et validation sur huit questions.
+Étape actuelle — expérimentation du RAG et validation du registre MLflow local.
