@@ -39,3 +39,22 @@ tests:
           - exp_labels: {language: ar, severity: warning}
             exp_annotations:
               summary: "Le score moyen diminue dans une langue. Examiner la composition du trafic."
+  - name: "Séries synthétiques : démarrage sans empreinte puis révision réelle"
+    interval: 10s
+    input_series:
+      - series: 'lexirag_corpus_info{job="lexirag-api"}'
+        values: '1 1 stale'
+      - series: 'lexirag_corpus_info{job="lexirag-api",sha256="old"}'
+        values: '_ _ 1+0x40'
+      - series: 'lexirag_corpus_info{job="lexirag-api",sha256="new"}'
+        values: '_x19 1+0x22'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: LexiRAGCorpusChanged
+        exp_alerts: []
+      - eval_time: 6m
+        alertname: LexiRAGCorpusChanged
+        exp_alerts:
+          - exp_labels: {severity: info}
+            exp_annotations:
+              summary: "Le corpus déclaré par le champion a changé. Vérifier la traçabilité DVC."

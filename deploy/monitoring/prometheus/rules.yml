@@ -52,7 +52,7 @@ groups:
           summary: "La part arabe s’écarte de plus de 25 points du jeu apparié de référence."
       - alert: LexiRAGCorpusChanged
         expr: >-
-          count(count_over_time(lexirag_corpus_info[24h])) > 1
+          count(count by (sha256) (count_over_time(lexirag_corpus_info{sha256!=""}[24h]))) > 1
         for: 1m
         labels: {severity: info}
         annotations:

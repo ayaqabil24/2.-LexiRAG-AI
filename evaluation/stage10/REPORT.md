@@ -39,3 +39,5 @@ Le déploiement est local. La stratégie distante couvre le proxy HTTPS, les acc
 [Résultats techniques JSON](results.json) · [Mesures CSV](latencies.csv) · [État Compose](compose-ps.txt) · [Dérive synthétique](drift-synthetic.json) · [Fenêtre réelle](drift-observed.json)
 
 [Capture Grafana, synthèse](grafana-overview.jpg) · [Capture Grafana, métriques](grafana-metrics.jpg)
+
+Le contrôle final a détecté un faux signal « corpus modifié » dû à une série publiée avant le chargement des métadonnées. La règle compte désormais les empreintes non vides et distinctes. Promtool a confirmé l’absence d’alerte pour une initialisation sans empreinte et le déclenchement pour deux empreintes différentes. Après mise à jour, Prometheus a retrouvé une seule empreinte et aucune alerte active.

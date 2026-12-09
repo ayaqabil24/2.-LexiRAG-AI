@@ -84,7 +84,7 @@
       "targets": [
         {
           "refId": "A",
-          "expr": "lexirag_champion_info",
+          "expr": "lexirag_champion_info{version!=\"\"}",
           "legendFormat": "{{version}}",
           "datasource": {
             "type": "prometheus",
