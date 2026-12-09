@@ -1,0 +1,154 @@
+{
+  "model": {
+    "name": "LexiRAG-AI",
+    "alias": "champion",
+    "version": "2",
+    "generator": "qwen3:1.7b",
+    "embedding_model": "bge-m3:latest",
+    "generator_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+    "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+    "corpus_sha256": "4ea6c1db90fcb38ed7a8c3cd79ecafc42265286e509116627b70e8aef01ce2b0",
+    "threshold": 0.48,
+    "top_k": 1
+  },
+  "port": 8000,
+  "metrics": {
+    "uptime_seconds": 34.937607599999865,
+    "requests_total": 11,
+    "requests_by_status": {
+      "200": 9,
+      "401": 1,
+      "422": 1
+    },
+    "predictions_total": 3,
+    "predictions_answered": 2,
+    "predictions_refused": 1,
+    "prediction_mean_seconds": 10.793525733333203,
+    "prediction_max_seconds": 20.679513500000212
+  },
+  "predictions": [
+    {
+      "http_seconds": 9.651898499999334,
+      "question": "Selon l’article premier du Code de commerce marocain, que régit cette loi ?",
+      "status": "answered",
+      "reason": null,
+      "language": "fr",
+      "answer": "Article 1 La présente loi régit les actes de commerce et les commerçants.",
+      "citations": [
+        {
+          "title": "Code de commerce",
+          "law": "15-95",
+          "article": "1",
+          "similarity": 0.6621912121772766,
+          "pages": [
+            {
+              "number": 5,
+              "label": "5",
+              "url": "https://adala.justice.gov.ma/api/uploads/2024/03/01/Code%20de%20commerce_compressed-1709282723074.pdf#page=5"
+            }
+          ],
+          "source": 1,
+          "language": "fr",
+          "quote": "Article 1 La présente loi régit les actes de commerce et les commerçants."
+        }
+      ],
+      "notes": [],
+      "retrieved": [
+        {
+          "title": "Code de commerce",
+          "law": "15-95",
+          "article": "1",
+          "similarity": 0.6621912121772766,
+          "pages": [
+            {
+              "number": 5,
+              "label": "5",
+              "url": "https://adala.justice.gov.ma/api/uploads/2024/03/01/Code%20de%20commerce_compressed-1709282723074.pdf#page=5"
+            }
+          ]
+        }
+      ],
+      "best_similarity": 0.6621912121772766,
+      "retrieval_seconds": 1.937351600000511,
+      "generation_seconds": 7.643418299999212,
+      "total_seconds": 9.580769899999723,
+      "model_version": "2",
+      "api_seconds": 9.648005199999716
+    },
+    {
+      "http_seconds": 20.685386500000277,
+      "question": "كيف تعرّف المادة الأولى من القانون المغربي 09-08 المعطيات ذات الطابع الشخصي؟",
+      "status": "answered",
+      "reason": null,
+      "language": "ar",
+      "answer": "يراد بما يلي لأجل تطبيق هذا القانون: 1. «معطيات ذات طابع شخصي»: كل معلومة كيفما كان نوعها بغض النظر عندعامتها، بما في ذلك الصوت والصورة، والمتعلقة بشخص ذاتي معرف أو قابل للتعرف عليه والمسمى بعده بالشخص المعني.",
+      "citations": [
+        {
+          "title": "Protection des personnes physiques à l’égard du traitement des données à caractère personnel",
+          "law": "09-08",
+          "article": "1",
+          "similarity": 0.7070295810699463,
+          "pages": [
+            {
+              "number": 2,
+              "label": "2",
+              "url": "https://www.cndp.ma/wp-content/uploads/2022/08/Loi-09-08-Ar.pdf#page=2"
+            },
+            {
+              "number": 3,
+              "label": "3",
+              "url": "https://www.cndp.ma/wp-content/uploads/2022/08/Loi-09-08-Ar.pdf#page=3"
+            }
+          ],
+          "source": 4,
+          "language": "ar",
+          "quote": "يراد بما يلي لأجل تطبيق هذا القانون: 1. «معطيات ذات طابع شخصي»: كل معلومة كيفما كان نوعها بغض النظر عندعامتها، بما في ذلك الصوت والصورة، والمتعلقة بشخص ذاتي معرف أو قابل للتعرف عليه والمسمى بعده بالشخص المعني."
+        }
+      ],
+      "notes": [],
+      "retrieved": [
+        {
+          "title": "Protection des personnes physiques à l’égard du traitement des données à caractère personnel",
+          "law": "09-08",
+          "article": "1",
+          "similarity": 0.7070295810699463,
+          "pages": [
+            {
+              "number": 2,
+              "label": "2",
+              "url": "https://www.cndp.ma/wp-content/uploads/2022/08/Loi-09-08-Ar.pdf#page=2"
+            },
+            {
+              "number": 3,
+              "label": "3",
+              "url": "https://www.cndp.ma/wp-content/uploads/2022/08/Loi-09-08-Ar.pdf#page=3"
+            }
+          ]
+        }
+      ],
+      "best_similarity": 0.7070295810699463,
+      "retrieval_seconds": 1.945762499999546,
+      "generation_seconds": 18.601518399999804,
+      "total_seconds": 20.54728089999935,
+      "model_version": "2",
+      "api_seconds": 20.679513500000212
+    },
+    {
+      "http_seconds": 2.0569863999999143,
+      "question": "Quelle est la distance entre Jupiter et le Soleil ?",
+      "status": "refused",
+      "reason": "below_threshold",
+      "language": "fr",
+      "answer": "Les passages disponibles ne suffisent pas pour répondre à cette question.",
+      "citations": [],
+      "notes": [],
+      "retrieved": [],
+      "best_similarity": 0.36237549781799316,
+      "retrieval_seconds": 1.9300037000002703,
+      "generation_seconds": 0.0,
+      "total_seconds": 1.930010800000673,
+      "model_version": "2",
+      "api_seconds": 2.053058499999679
+    }
+  ]
+}

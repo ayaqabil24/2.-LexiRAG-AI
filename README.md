@@ -173,6 +173,54 @@ Cette commande échange `champion` et `previous` quand ils désignent deux versi
 
 Le registre local désigne la version 2 comme champion et la version 1 comme version précédente. Le retour de 2 à 1 et le rétablissement de 2 ont été vérifiés. La référence a réussi 28 des 30 questions. Sur les dix questions réservées, les deux configurations ont réussi 10 sur 10. La médiane est passée de 11,91 s à 11,67 s lors de cette exécution. Sur les questions de développement, le nombre moyen de passages transmis est passé de 1,50 à 0,80 avec les mêmes scores de rappel et de rang. Le fichier `evaluation/rag_stage5_summary.json` associe ces mesures aux identifiants MLflow et au journal du registre.
 
+## Étape 6 — API FastAPI locale
+
+Depuis la racine du projet, avec le registre MLflow local et Ollama disponibles :
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-api.txt
+$env:PYTHONPATH = (Resolve-Path .\src).Path
+$env:LEXIRAG_API_KEY = (.\.venv\Scripts\python.exe -c "import secrets; print(secrets.token_urlsafe(32))").Trim()
+.\.venv\Scripts\python.exe -m uvicorn lexirag.api.main:app --host 127.0.0.1 --port 8000 --no-access-log
+```
+
+Le profil API reprend les versions du fichier verrouillé `requirements.txt`. La clé doit contenir 32 à 256 caractères ASCII URL-safe. Utiliser l’en-tête `X-API-Key` pour les routes protégées. Les exemples utilisent l’interface de boucle locale.
+
+- `GET /health` est public. Il signale l’état de l’API, du registre MLflow, d’Ollama et des fichiers Chroma. Il renvoie `degraded` si une dépendance manque.
+- `GET /ready` et `GET /model/info` exigent la clé. Ils vérifient le chargement de la version désignée par `champion`. Une dépendance indisponible renvoie HTTP 503.
+- `POST /predict` accepte `question` (1 à 1 000 caractères après suppression des espaces extérieurs) et `language` (`auto`, `fr`, `ar`). Un refus hors corpus est un résultat HTTP 200 avec `status: refused`. Une entrée invalide renvoie HTTP 422.
+- `GET /metrics` expose des compteurs JSON locaux au processus et la latence moyenne et maximale des prédictions abouties.
+- Swagger est disponible sur `http://127.0.0.1:8000/docs` et OpenAPI sur `http://127.0.0.1:8000/openapi.json`.
+
+L’alias MLflow est résolu à chaque appel au pipeline. Le chargement utilise la version numérique correspondante pour que la prédiction et la version indiquée dans la réponse concordent. Un changement d’alias remplace la version en mémoire au prochain appel. Les journaux JSON contiennent un identifiant de requête, la route, le statut et la durée. Les questions, les réponses et les clés sont exclues des journaux de requêtes. L’API renvoie le même identifiant dans `X-Request-ID`.
+
+Pour tester depuis le même PowerShell et réutiliser sa clé sans l’afficher, lancer Uvicorn en arrière-plan à la place de la commande au premier plan. Attendre que `GET /health` réponde avant d’envoyer la question.
+
+```powershell
+$python = (Resolve-Path .\.venv\Scripts\python.exe).Path
+$server = Start-Process -FilePath $python -ArgumentList '-m','uvicorn','lexirag.api.main:app','--host','127.0.0.1','--port','8000','--no-access-log' -WindowStyle Hidden -PassThru
+$deadline = (Get-Date).AddSeconds(30)
+do {
+    try { $health = Invoke-RestMethod 'http://127.0.0.1:8000/health' -TimeoutSec 2 } catch { Start-Sleep -Milliseconds 500 }
+} until ($health -or (Get-Date) -ge $deadline)
+if (-not $health -or $health.status -ne 'ok') { throw 'API ou dépendance locale indisponible.' }
+$headers = @{ 'X-API-Key' = $env:LEXIRAG_API_KEY }
+$question = @{ question = 'Selon le Code de commerce marocain, que régit cette loi ?'; language = 'fr' }
+$body = [Text.Encoding]::UTF8.GetBytes(($question | ConvertTo-Json -Compress))
+Invoke-RestMethod 'http://127.0.0.1:8000/predict' -Method Post -Headers $headers -ContentType 'application/json; charset=utf-8' -Body $body
+```
+
+Variables facultatives : `LEXIRAG_MLFLOW_URI` pour la base locale de suivi et de registre, `LEXIRAG_OLLAMA_URL` pour Ollama et `LEXIRAG_ROOT` pour le dossier du corpus et de l’index. Par défaut, l’API utilise `work/mlflow/tracking.db` dans le projet et `http://127.0.0.1:11434` pour Ollama.
+
+Libérer le port 8000 avant les tests HTTP, ou définir `LEXIRAG_API_TEST_PORT` sur un port libre. Depuis la racine :
+
+```powershell
+$env:LEXIRAG_RUN_LIVE_API = '1'
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Les tests ouvrent des serveurs Uvicorn locaux et écrivent le schéma OpenAPI, les mesures HTTP et les logs dans `work/api/`. La latence HTTP inclut le traitement de la requête et la réponse. Les champs `retrieval_seconds`, `generation_seconds`, `total_seconds` et `api_seconds` détaillent le temps côté serveur.
+
 ## Roadmap
 
 1. **Socle** — structurer le dépôt, initialiser Git et Python, préparer les dépendances.
@@ -182,4 +230,4 @@ Le registre local désigne la version 2 comme champion et la version 1 comme ver
 5. **Application et observabilité** — développer FastAPI et Streamlit, puis suivre la qualité avec Evidently AI.
 6. **Livraison** — tester avec Pytest, déployer avec Docker et préparer le rapport et la présentation.
 
-Étape actuelle — expérimentation du RAG et validation du registre MLflow local.
+Étape actuelle — API FastAPI et validation HTTP locale.

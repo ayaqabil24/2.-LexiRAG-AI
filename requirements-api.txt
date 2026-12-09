@@ -1,0 +1,12 @@
+# Profil API avec les versions déjà validées et figées pour le projet.
+-c requirements.txt
+fastapi
+uvicorn
+pydantic
+httpx
+mlflow
+pandas
+ollama
+langchain-ollama
+chromadb
+pypdf
