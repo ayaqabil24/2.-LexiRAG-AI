@@ -221,6 +221,18 @@ $env:LEXIRAG_RUN_LIVE_API = '1'
 
 Les tests ouvrent des serveurs Uvicorn locaux et écrivent le schéma OpenAPI, les mesures HTTP et les logs dans `work/api/`. La latence HTTP inclut le traitement de la requête et la réponse. Les champs `retrieval_seconds`, `generation_seconds`, `total_seconds` et `api_seconds` détaillent le temps côté serveur.
 
+## Étape 7 — Évaluation, explicabilité et responsabilité
+
+L’évaluation utilise la version désignée par `champion`, avec un test bilingue figé avant exécution. Les 30 questions du test comprennent 15 paires en français et en arabe, dont 12 couvertes. Quatre cas synthétiques d’injection et deux diagnostics de développement sont évalués à part.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/evaluate_stage7.py
+.\.venv\Scripts\python.exe scripts/report_stage7.py
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Le script d’inférence reprend les mesures de `work/stage7/` si le protocole et la configuration matchent. Le rapport, les sorties CSV et JSON et les graphiques PNG se trouvent dans `evaluation/stage7/`. La carte `MODEL_CARD.md` décrit le modèle et `RESPONSIBLE_AI.md` documente les risques et les mesures relatives aux données. L’API et la CLI affichent l’avertissement documentaire dans la langue de réponse.
+
 ## Roadmap
 
 1. **Socle** — structurer le dépôt, initialiser Git et Python, préparer les dépendances.
@@ -230,4 +242,4 @@ Les tests ouvrent des serveurs Uvicorn locaux et écrivent le schéma OpenAPI, l
 5. **Application et observabilité** — développer FastAPI et Streamlit, puis suivre la qualité avec Evidently AI.
 6. **Livraison** — tester avec Pytest, déployer avec Docker et préparer le rapport et la présentation.
 
-Étape actuelle — API FastAPI et validation HTTP locale.
+Étape actuelle — évaluation approfondie, explicabilité et responsabilité.

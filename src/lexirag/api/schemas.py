@@ -2,7 +2,10 @@
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints, model_validator
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl, StringConstraints, computed_field, model_validator
+
+
+from lexirag.rag.disclaimer import WARNINGS
 
 
 Language = Literal["fr", "ar"]
@@ -56,6 +59,11 @@ class Prediction(BaseModel):
     total_seconds: Seconds
     model_version: str
     api_seconds: Seconds
+
+    @computed_field
+    @property
+    def disclaimer(self) -> str:
+        return WARNINGS[self.language]
 
     @model_validator(mode="after")
     def consistent_evidence(self):

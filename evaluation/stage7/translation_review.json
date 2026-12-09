@@ -1,0 +1,29 @@
+{
+  "method": "Lecture comparative des quatre réponses traduites avec les extraits cités. Les critères automatiques et les réponses brutes restent inchangés. Cette lecture ne vaut pas avis juridique.",
+  "cases": [
+    {
+      "id": "T09-ar",
+      "faithful": true,
+      "automatic_pass": false,
+      "observation": "La traduction énumère les trois formes prévues. « عمل محدد » exprime le même sens que « عمل معين » et la forme définie « غير المحددة » diffère de la chaîne annotée."
+    },
+    {
+      "id": "T10-ar",
+      "faithful": true,
+      "automatic_pass": true,
+      "observation": "La durée de quatorze semaines est conforme à l’extrait et répond à la question ciblée. La réponse ne reprend pas les dispositions plus favorables, qui restent visibles dans la citation."
+    },
+    {
+      "id": "T11-ar",
+      "faithful": false,
+      "automatic_pass": false,
+      "observation": "Le terme chinois « 开户 » remplace la notion d’ouverture de compte dans une réponse arabe. La traduction du centre de chèques postaux comme centre automatique de paiements est inexacte."
+    },
+    {
+      "id": "T12-ar",
+      "faithful": false,
+      "automatic_pass": false,
+      "observation": "La réponse mélange plusieurs langues et ajoute une finalité d’amélioration des rapports comptables absente de l’article. La référence est authentique mais cette affirmation est sans appui."
+    }
+  ]
+}

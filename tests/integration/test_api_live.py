@@ -92,6 +92,7 @@ def test_live_api_predictions_and_openapi():
             assert response.status_code == 200, response.text
             body = response.json()
             assert body["language"] == language and body["model_version"] == model["version"]
+            assert ("professionnel du droit" if language == "fr" else "القانون") in body["disclaimer"]
             if law:
                 assert body["status"] == "answered", body
                 assert any(c["law"] == law and c["article"] == "1" for c in body["citations"])

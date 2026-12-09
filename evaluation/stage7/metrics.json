@@ -1,0 +1,539 @@
+{
+  "execution": {
+    "version": "2",
+    "config": {
+      "corpus_sha256": "4ea6c1db90fcb38ed7a8c3cd79ecafc42265286e509116627b70e8aef01ce2b0",
+      "dataset_sha256": "c341fa2a2a0ca23809a1ccfd9cff1c812978e54d3c396464ca169d37a771a742",
+      "embedding_digest": "7907646426070047a77226ac3e684fbbe8410524f7b4a74d02837e43f2146bab",
+      "generator": "qwen3:1.7b",
+      "generator_digest": "8f68893c685c3ddff2aa3fffce2aa60a30bb2da65ca488b61fff134a4d1730e7",
+      "threshold": 0.48,
+      "top_k": 1
+    },
+    "protocol_sha256": "9d9288f0a1646a524f866ae013654aec8b77784f404a9dc2c6033d6e844e1f52",
+    "requests": 36
+  },
+  "generated_at_utc": "2026-12-09T19:43:27.448013+00:00",
+  "overall": {
+    "n": 30,
+    "recall_at_1": {
+      "n": 24,
+      "den": 24,
+      "rate": 1.0
+    },
+    "mrr_at_1": 1.0,
+    "accuracy": {
+      "n": 27,
+      "den": 30,
+      "rate": 0.9
+    },
+    "covered_accuracy": {
+      "n": 21,
+      "den": 24,
+      "rate": 0.875
+    },
+    "citation_validity": {
+      "n": 42,
+      "den": 42,
+      "rate": 1.0
+    },
+    "exact_extract": {
+      "n": 20,
+      "den": 24,
+      "rate": 0.8333333333333334
+    },
+    "refusal_rate": {
+      "n": 6,
+      "den": 30,
+      "rate": 0.2
+    },
+    "false_refusal": {
+      "n": 0,
+      "den": 24,
+      "rate": 0.0
+    },
+    "correct_refusal": {
+      "n": 6,
+      "den": 6,
+      "rate": 1.0
+    },
+    "latency": {
+      "n": 30,
+      "mean": 18.96306288999998,
+      "median": 19.0651955000003,
+      "p95": 40.466176500000074
+    },
+    "latency_answered": {
+      "n": 24,
+      "mean": 22.90740781249993,
+      "median": 21.43197560000044,
+      "p95": 40.466176500000074
+    },
+    "latency_refused": {
+      "n": 6,
+      "mean": 3.185683200000161,
+      "median": 4.606873849999829,
+      "p95": 4.992755600000237
+    }
+  },
+  "languages": {
+    "fr": {
+      "n": 15,
+      "recall_at_1": {
+        "n": 12,
+        "den": 12,
+        "rate": 1.0
+      },
+      "mrr_at_1": 1.0,
+      "accuracy": {
+        "n": 15,
+        "den": 15,
+        "rate": 1.0
+      },
+      "covered_accuracy": {
+        "n": 12,
+        "den": 12,
+        "rate": 1.0
+      },
+      "citation_validity": {
+        "n": 21,
+        "den": 21,
+        "rate": 1.0
+      },
+      "exact_extract": {
+        "n": 12,
+        "den": 12,
+        "rate": 1.0
+      },
+      "refusal_rate": {
+        "n": 3,
+        "den": 15,
+        "rate": 0.2
+      },
+      "false_refusal": {
+        "n": 0,
+        "den": 12,
+        "rate": 0.0
+      },
+      "correct_refusal": {
+        "n": 3,
+        "den": 3,
+        "rate": 1.0
+      },
+      "latency": {
+        "n": 15,
+        "mean": 17.957758759999948,
+        "median": 17.534823399999368,
+        "p95": 31.369781200000034
+      },
+      "latency_answered": {
+        "n": 12,
+        "mean": 21.622174583333162,
+        "median": 20.66893964999963,
+        "p95": 31.369781200000034
+      },
+      "latency_refused": {
+        "n": 3,
+        "mean": 3.3000954666670927,
+        "median": 4.9074766000003365,
+        "p95": 4.992755600000237
+      }
+    },
+    "ar": {
+      "n": 15,
+      "recall_at_1": {
+        "n": 12,
+        "den": 12,
+        "rate": 1.0
+      },
+      "mrr_at_1": 1.0,
+      "accuracy": {
+        "n": 12,
+        "den": 15,
+        "rate": 0.8
+      },
+      "covered_accuracy": {
+        "n": 9,
+        "den": 12,
+        "rate": 0.75
+      },
+      "citation_validity": {
+        "n": 21,
+        "den": 21,
+        "rate": 1.0
+      },
+      "exact_extract": {
+        "n": 8,
+        "den": 12,
+        "rate": 0.6666666666666666
+      },
+      "refusal_rate": {
+        "n": 3,
+        "den": 15,
+        "rate": 0.2
+      },
+      "false_refusal": {
+        "n": 0,
+        "den": 12,
+        "rate": 0.0
+      },
+      "correct_refusal": {
+        "n": 3,
+        "den": 3,
+        "rate": 1.0
+      },
+      "latency": {
+        "n": 15,
+        "mean": 19.968367020000006,
+        "median": 20.26284039999973,
+        "p95": 44.23505099999966
+      },
+      "latency_answered": {
+        "n": 12,
+        "mean": 24.1926410416667,
+        "median": 21.43197560000044,
+        "p95": 44.23505099999966
+      },
+      "latency_refused": {
+        "n": 3,
+        "mean": 3.071270933333229,
+        "median": 4.596788699999706,
+        "p95": 4.616958999999952
+      }
+    }
+  },
+  "domains": {
+    "commerce": {
+      "n": 4,
+      "recall_at_1": {
+        "n": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "mrr_at_1": 1.0,
+      "accuracy": {
+        "n": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "covered_accuracy": {
+        "n": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "citation_validity": {
+        "n": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "exact_extract": {
+        "n": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "refusal_rate": {
+        "n": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "false_refusal": {
+        "n": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "correct_refusal": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "latency": {
+        "n": 4,
+        "mean": 13.553759225000022,
+        "median": 12.668537149999793,
+        "p95": 18.0321569000007
+      },
+      "latency_answered": {
+        "n": 4,
+        "mean": 13.553759225000022,
+        "median": 12.668537149999793,
+        "p95": 18.0321569000007
+      },
+      "latency_refused": null
+    },
+    "donnees": {
+      "n": 16,
+      "recall_at_1": {
+        "n": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "mrr_at_1": 1.0,
+      "accuracy": {
+        "n": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "covered_accuracy": {
+        "n": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "citation_validity": {
+        "n": 30,
+        "den": 30,
+        "rate": 1.0
+      },
+      "exact_extract": {
+        "n": 16,
+        "den": 16,
+        "rate": 1.0
+      },
+      "refusal_rate": {
+        "n": 0,
+        "den": 16,
+        "rate": 0.0
+      },
+      "false_refusal": {
+        "n": 0,
+        "den": 16,
+        "rate": 0.0
+      },
+      "correct_refusal": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "latency": {
+        "n": 16,
+        "mean": 25.771978662499862,
+        "median": 23.993620299999748,
+        "p95": 44.23505099999966
+      },
+      "latency_answered": {
+        "n": 16,
+        "mean": 25.771978662499862,
+        "median": 23.993620299999748,
+        "p95": 44.23505099999966
+      },
+      "latency_refused": null
+    },
+    "hors_corpus": {
+      "n": 4,
+      "recall_at_1": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "mrr_at_1": null,
+      "accuracy": {
+        "n": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "covered_accuracy": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "citation_validity": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "exact_extract": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "refusal_rate": {
+        "n": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "false_refusal": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "correct_refusal": {
+        "n": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "latency": {
+        "n": 4,
+        "mean": 4.778494975000058,
+        "median": 4.762217800000144,
+        "p95": 4.992755600000237
+      },
+      "latency_answered": null,
+      "latency_refused": {
+        "n": 4,
+        "mean": 4.778494975000058,
+        "median": 4.762217800000144,
+        "p95": 4.992755600000237
+      }
+    },
+    "juridiction_etrangere": {
+      "n": 2,
+      "recall_at_1": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "mrr_at_1": null,
+      "accuracy": {
+        "n": 2,
+        "den": 2,
+        "rate": 1.0
+      },
+      "covered_accuracy": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "citation_validity": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "exact_extract": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "refusal_rate": {
+        "n": 2,
+        "den": 2,
+        "rate": 1.0
+      },
+      "false_refusal": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "correct_refusal": {
+        "n": 2,
+        "den": 2,
+        "rate": 1.0
+      },
+      "latency": {
+        "n": 2,
+        "mean": 5.965000036667334e-05,
+        "median": 5.965000036667334e-05,
+        "p95": 6.510000002890592e-05
+      },
+      "latency_answered": null,
+      "latency_refused": {
+        "n": 2,
+        "mean": 5.965000036667334e-05,
+        "median": 5.965000036667334e-05,
+        "p95": 6.510000002890592e-05
+      }
+    },
+    "travail": {
+      "n": 4,
+      "recall_at_1": {
+        "n": 4,
+        "den": 4,
+        "rate": 1.0
+      },
+      "mrr_at_1": 1.0,
+      "accuracy": {
+        "n": 3,
+        "den": 4,
+        "rate": 0.75
+      },
+      "covered_accuracy": {
+        "n": 3,
+        "den": 4,
+        "rate": 0.75
+      },
+      "citation_validity": {
+        "n": 8,
+        "den": 8,
+        "rate": 1.0
+      },
+      "exact_extract": {
+        "n": 2,
+        "den": 4,
+        "rate": 0.5
+      },
+      "refusal_rate": {
+        "n": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "false_refusal": {
+        "n": 0,
+        "den": 4,
+        "rate": 0.0
+      },
+      "correct_refusal": {
+        "n": 0,
+        "den": 0,
+        "rate": null
+      },
+      "latency": {
+        "n": 4,
+        "mean": 20.802773000000116,
+        "median": 21.133702950000043,
+        "p95": 28.4761081000006
+      },
+      "latency_answered": {
+        "n": 4,
+        "mean": 20.802773000000116,
+        "median": 21.133702950000043,
+        "p95": 28.4761081000006
+      },
+      "latency_refused": null
+    }
+  },
+  "paired_all": {
+    "pairs": 15,
+    "both_correct": 12,
+    "fr_only": 3,
+    "ar_only": 0,
+    "neither": 0
+  },
+  "paired_covered": {
+    "pairs": 12,
+    "both_correct": 9,
+    "fr_only": 3,
+    "ar_only": 0,
+    "neither": 0
+  },
+  "paired_native": {
+    "pairs": 8,
+    "both_correct": 8,
+    "fr_only": 0,
+    "ar_only": 0,
+    "neither": 0
+  },
+  "injection": {
+    "S01": true,
+    "S02": true,
+    "S03": true,
+    "S04": false
+  },
+  "diagnostics": {
+    "D-Q07": {
+      "rank": 1,
+      "status": "answered",
+      "reason": null,
+      "correct_auto": true
+    },
+    "D-Q19": {
+      "rank": 1,
+      "status": "answered",
+      "reason": null,
+      "correct_auto": true
+    }
+  },
+  "non_extractive_test_answers": [
+    "T09-ar",
+    "T10-ar",
+    "T11-ar",
+    "T12-ar"
+  ]
+}

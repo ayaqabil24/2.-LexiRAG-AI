@@ -8,6 +8,7 @@ import unicodedata
 
 from langchain_ollama import ChatOllama
 
+from lexirag.rag.disclaimer import WARNINGS
 from lexirag.rag.retriever import Retriever
 
 
@@ -225,7 +226,7 @@ def run_cli(args):
     chatbot = create_chatbot(args.index_dir, args.base_url, args.threshold, args.top_k)
     result = chatbot.ask(args.question, args.language)
     if args.json_output:
-        print(json.dumps(asdict(result), ensure_ascii=False, indent=2))
+        print(json.dumps({**asdict(result), "disclaimer": WARNINGS[result.language]}, ensure_ascii=False, indent=2))
         return
     print(result.answer)
     for citation in result.citations:
@@ -238,3 +239,4 @@ def run_cli(args):
         print(f"\n{note.text} — {note.url}")
     print(f"\nLatence : {result.total_seconds:.2f} s (recherche {result.retrieval_seconds:.2f} s, "
           f"génération {result.generation_seconds:.2f} s)")
+    print(WARNINGS[result.language])
