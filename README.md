@@ -78,3 +78,17 @@ Prometheus collecte `/metrics?format=prometheus` avec une clé de collecte et su
 ## Limites et perspectives
 
 Les 124 pages signalées pour OCR et les cinq pages à revoir pour l’encodage sont exclues. Les traductions juridiques générées présentent des risques établis sur le test bilingue. Les latences CPU restent élevées. L’étape 10 n’a pas démontré de baisse globale du temps d’inférence. Une revue du corpus, la validation humaine des traductions et une nouvelle évaluation annotée font partie des travaux possibles. Le déploiement distant reste documenté sans mise en service.
+
+
+## Flux de traitement et vérification
+
+```mermaid
+flowchart LR
+  PDF --> PyPDF --> BGE[BGE-M3] --> ChromaDB
+  Interface --> FastAPI --> ChromaDB
+  ChromaDB --> Qwen3 --> V{Preuves suffisantes}
+  V -->|Oui| Citations
+  V -->|Non| Refus
+```
+
+Pour contrôler une réponse, ouvrir la page officielle citée et comparer le passage à la question. Le [guide de reproduction](docs/REPRODUCTION.md) décrit les ressources à restaurer en plus du dépôt Git.
